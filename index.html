@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NMD Solutions — AI Sales System for Car Dealerships</title>
+  <meta name="description" content="NMD Solutions builds AI-powered lead generation and outreach systems for car dealerships. iMessage automation, buyer lead sourcing, conquest leads, and a built-in CRM — all running inside Claude Desktop. No extra subscriptions. No web app." />
+  <meta name="keywords" content="AI for car dealerships, car dealership AI assistant, car sales automation, dealership lead generation AI, automotive AI sales, iMessage automation dealership, car sales AI system, dealership CRM AI, conquest leads automotive, buyer lead sourcing car dealership" />
+  <meta name="author" content="NMD Solutions" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://nmdzaza.github.io/nmd-solutions/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="NMD Solutions — AI Sales System for Car Dealerships" />
+  <meta property="og:description" content="The first AI sales system built entirely inside Claude Desktop. iMessage automation, live lead sourcing, conquest deals, and a built-in CRM — one install, runs on the associate's computer." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nmdzaza.github.io/nmd-solutions/" />
+  <meta property="og:site_name" content="NMD Solutions" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NMD Solutions — AI Sales System for Car Dealerships" />
+  <meta name="twitter:description" content="AI-powered lead generation and outreach built inside Claude Desktop. iMessage, email, buyer leads, conquest — no CRM subscription required." />
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "NMD Solutions",
+    "description": "AI-powered sales automation systems for car dealerships. Lead generation, iMessage outreach, conquest leads, and built-in CRM.",
+    "url": "https://nmdzaza.github.io/nmd-solutions/",
+    "email": "camjohn816@gmail.com",
+    "areaServed": "US",
+    "serviceType": ["AI Sales Automation", "Lead Generation", "Dealership CRM", "iMessage Outreach Automation"],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Single Associate Setup",
+        "price": "500",
+        "priceCurrency": "USD",
+        "description": "Full AI sales system install for one sales associate"
+      },
+      {
+        "@type": "Offer",
+        "name": "Full Dealership Team Setup",
+        "price": "1500",
+        "priceCurrency": "USD",
+        "description": "Team installation with manager-level pipeline view"
+      }
+    ],
+    "sameAs": ["https://github.com/nmdzaza/car-sales-suite"]
+  }
+  </script>
+
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --dark: #111111;
+      --card: #181818;
+      --border: #2a2a2a;
+      --accent: #e63329;
+      --accent-light: #ff4d42;
+      --gold: #f5a623;
+      --text: #e8e8e8;
+      --muted: #888888;
+      --white: #ffffff;
+      --green: #22c55e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+      background: var(--black);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 17px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--white) !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 6px;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--accent-light) !important; color: var(--white) !important; }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 3rem); }
+    section { padding: 6rem 0; }
+    section:nth-child(even) { background: var(--dark); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--black);
+      padding: 7rem 0 6rem;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(230, 51, 41, 0.15);
+      border: 1px solid rgba(230, 51, 41, 0.4);
+      color: var(--accent-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      color: var(--white);
+      max-width: 820px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--accent-light); transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: var(--text);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .btn-secondary:hover { border-color: var(--muted); transform: translateY(-1px); }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      margin-top: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .stat { text-align: center; }
+    .stat-num { font-size: 2.2rem; font-weight: 800; color: var(--white); }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ── SECTION HEADERS ── */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-intro {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 640px;
+      line-height: 1.75;
+    }
+
+    /* ── PROBLEM ── */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .problem-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    .problem-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+    .problem-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 0.6rem; }
+    .problem-card p { font-size: 0.92rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── WHAT WE DO ── */
+    .capabilities {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .cap-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+      text-decoration: none;
+    }
+
+    .cap-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+    .cap-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(230, 51, 41, 0.12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .cap-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 0.6rem; }
+    .cap-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── HOW IT WORKS ── */
+    .steps { margin-top: 3.5rem; }
+
+    .step {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 48px;
+      height: 48px;
+      background: var(--accent);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1.2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-content h3 { font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 0.45rem; }
+    .step-content p { font-size: 0.95rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── DEEP DIVE SECTIONS ── */
+    .deep-dive {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-top: 3.5rem;
+    }
+
+    @media (max-width: 768px) { .deep-dive { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+    .deep-copy h2 { margin-bottom: 1.25rem; }
+    .deep-copy p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+
+    .feature-list { list-style: none; margin-top: 1.5rem; }
+
+    .feature-list li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      margin-bottom: 0.9rem;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .code-block {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+
+    .code-block .comment { color: #6e7681; }
+    .code-block .label { color: var(--gold); font-weight: 600; }
+    .code-block .value { color: #79c0ff; }
+    .code-block .green { color: var(--green); }
+    .code-block .red { color: #ff7b72; }
+    .code-block .white { color: var(--white); }
+
+    /* ── CHANNEL TABLE ── */
+    .channel-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+
+    .channel-table th {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .channel-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    .channel-table tr:last-child td { border-bottom: none; }
+
+    .badge-auto {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--green);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-manual {
+      background: rgba(245, 166, 35, 0.15);
+      color: var(--gold);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* ── LEAD SOURCES ── */
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .source-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .source-card .platform { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+    .source-card .examples { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+      align-items: start;
+    }
+
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem;
+      position: relative;
+    }
+
+    .price-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, #1a0d0c, #181818);
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .price-tier { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+    .price-name { font-size: 1.35rem; font-weight: 800; color: var(--white); margin-bottom: 1rem; }
+
+    .price-amount {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .price-amount span { font-size: 1.2rem; font-weight: 600; color: var(--muted); }
+    .price-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.75rem; }
+
+    .price-includes { list-style: none; margin-bottom: 2rem; }
+
+    .price-includes li {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 0.65rem;
+    }
+
+    .price-includes li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .price-cta {
+      display: block;
+      text-align: center;
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.8rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .price-cta:hover { background: var(--accent-light); }
+
+    .price-cta.outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .price-cta.outline:hover { border-color: var(--accent); color: var(--white); }
+
+    /* ── LEAD PACKAGES ── */
+    .lead-table-wrap {
+      overflow-x: auto;
+      margin-top: 3rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .lead-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .lead-table thead th {
+      background: var(--card);
+      padding: 1rem 1.25rem;
+      text-align: left;
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .lead-table tbody td {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .lead-table tbody tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .price-range { color: var(--green); font-weight: 700; }
+
+    /* ── FAQ ── */
+    .faq-list { margin-top: 3rem; }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 1.75rem 0;
+    }
+
+    .faq-item:first-child { border-top: 1px solid var(--border); }
+
+    .faq-q {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+    }
+
+    .faq-a {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ── WHO IT'S FOR ── */
+    .persona-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .persona-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    .persona-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+    .persona-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 0.6rem; }
+    .persona-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── CONTACT ── */
+    .contact-box {
+      background: linear-gradient(135deg, #1a0d0c 0%, #181818 100%);
+      border: 1px solid rgba(230, 51, 41, 0.3);
+      border-radius: 20px;
+      padding: clamp(2.5rem, 6vw, 4rem);
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .contact-box h2 { margin-bottom: 1rem; }
+    .contact-box p { color: var(--muted); font-size: 1.05rem; max-width: 540px; margin: 0 auto 2.5rem; }
+
+    .contact-details {
+      display: flex;
+      gap: 2.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .contact-item { font-size: 0.95rem; color: var(--muted); }
+    .contact-item a { color: var(--text); text-decoration: none; }
+    .contact-item a:hover { color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo { font-size: 1rem; font-weight: 700; color: var(--white); }
+    .footer-logo span { color: var(--accent); }
+    footer p { font-size: 0.85rem; color: var(--muted); }
+
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.85rem; color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .step { grid-template-columns: 40px 1fr; gap: 1rem; }
+      .step-num { width: 38px; height: 38px; font-size: 1rem; }
+      footer { flex-direction: column; text-align: center; }
+    }
+
+    /* ── UTILITY ── */
+    .mt-2 { margin-top: 2rem; }
+    .mt-3 { margin-top: 3rem; }
+    .text-center { text-align: center; }
+    .text-accent { color: var(--accent); }
+    .text-green { color: var(--green); }
+    .divider { height: 1px; background: var(--border); margin: 2rem 0; }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════ NAV ════════════════════════════════════ -->
+  <nav>
+    <a href="#" class="nav-logo">NMD<span>.</span>Solutions</a>
+    <ul class="nav-links">
+      <li><a href="#what-we-do">What We Do</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#lead-sourcing">Lead Sourcing</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" class="nav-cta">Get Started</a></li>
+    </ul>
+  </nav>
+
+  <!-- ════════════════════════════════════ HERO ════════════════════════════════════ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Built for Car Dealerships &amp; Sales Associates</div>
+      <h1>Your Dealership's <span>AI Sales System</span> — No Extra App Required</h1>
+      <p class="hero-sub">
+        NMD Solutions installs a complete AI-powered lead generation and outreach system directly inside Claude Desktop.
+        iMessage automation, live buyer sourcing, conquest leads, and a built-in CRM — all running on the associate's own computer.
+        One install. No monthly SaaS fees. No learning curve.
+      </p>
+      <div class="btn-group">
+        <a href="#contact" class="btn-primary">Get Your System Installed →</a>
+        <a href="#how-it-works" class="btn-secondary">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">4</div>
+          <div class="stat-label">AI-Powered Modules</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">Same Day</div>
+          <div class="stat-label">Install &amp; Go Live</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">$0</div>
+          <div class="stat-label">Extra Platform Fees</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Associate-Controlled</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ PROBLEM ════════════════════════════════════ -->
+  <section id="problem">
+    <div class="container">
+      <p class="section-label">The Problem</p>
+      <h2>Car Dealerships Are Leaving Deals on the Table Every Day</h2>
+      <p class="section-intro">
+        Most dealership sales stacks are bloated, expensive, and still require the associate to do all the real work manually.
+        Here's what's actually killing your pipeline:
+      </p>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="problem-icon">💀</div>
+          <h3>Dead Leads Sitting Untouched</h3>
+          <p>The average dealership has hundreds of cold leads that went quiet — people who showed interest but never got a follow-up that felt personal enough to respond to. They bought somewhere else.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">🕐</div>
+          <h3>Manual Outreach Takes Hours</h3>
+          <p>Writing a real, personalized message to 20 leads every morning is a 2-hour job most associates skip entirely. Templates feel fake. Real messages don't scale. So nothing gets sent.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">💸</div>
+          <h3>CRM Subscriptions That Nobody Uses</h3>
+          <p>VinSolutions, DealerSocket, and every other platform costs thousands per month per location — and half the staff never logs in properly. Data is stale. Pipeline is invisible.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">🔍</div>
+          <h3>Buyers Are Out There — You Just Can't Find Them</h3>
+          <p>Every day, hundreds of people in your market post online that they're looking for a car — on Reddit, Craigslist, Twitter, Facebook. No one at your dealership is watching those channels.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">🔄</div>
+          <h3>Private Sellers Are Missed Opportunities</h3>
+          <p>Every Craigslist and Facebook Marketplace listing in your market is a potential trade-in, an upgrade deal, or a buyer who needs financing. Conquest outreach to private sellers is almost universally ignored.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">📱</div>
+          <h3>iMessage Is Your Highest Open Rate Channel — Unused</h3>
+          <p>Text messages get a 98% open rate. Email is 20% on a good day. And yet most dealership tech stacks still push everything through email campaigns that land in spam.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ WHAT WE DO ════════════════════════════════════ -->
+  <section id="what-we-do">
+    <div class="container">
+      <p class="section-label">What We Do</p>
+      <h2>Four AI Modules. One Install. Full Sales Automation.</h2>
+      <p class="section-intro">
+        We build and deploy a complete AI sales system inside each associate's Claude Desktop.
+        No separate app, no browser extension, no CRM login. It lives in the same place they're already working.
+      </p>
+      <div class="capabilities">
+        <a href="#car-sales" class="cap-card">
+          <div class="cap-icon">🎯</div>
+          <h3>Car Sales AI</h3>
+          <p>Works paid leads, warm leads, and dead leads. Pulls car specs from your inventory URL, builds personalized outreach, drafts iMessage and email for review, and logs every contact to your live pipeline.</p>
+        </a>
+        <a href="#buyer-leads" class="cap-card">
+          <div class="cap-icon">🔎</div>
+          <h3>Buyer Lead Sourcing</h3>
+          <p>Scans Reddit, Craigslist Wanted, Twitter/X, and OfferUp for people actively looking to buy a car right now. Also works your dealership's own denied finance and dead leads for reactivation.</p>
+        </a>
+        <a href="#conquest" class="cap-card">
+          <div class="cap-icon">🏁</div>
+          <h3>Conquest Leads</h3>
+          <p>Finds private sellers in your market and turns them into trade-in or upgrade opportunities. Three proven approaches: trade-in flip, purchase offer, and replacement sell — each with pre-built outreach.</p>
+        </a>
+        <a href="#crm" class="cap-card">
+          <div class="cap-icon">📊</div>
+          <h3>Built-In CRM Tracker</h3>
+          <p>Every lead, every message, every follow-up automatically logged to a local leads.csv. Surfaces follow-ups due today at session start. No login required — it's just a file on their computer.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ HOW IT WORKS ════════════════════════════════════ -->
+  <section id="how-it-works">
+    <div class="container">
+      <p class="section-label">How It Works</p>
+      <h2>From Install to First Lead — Same Day</h2>
+      <p class="section-intro">
+        The system installs in under an hour and runs inside Claude Desktop, the same AI assistant your associates may already be using.
+        Here's exactly what happens from day one.
+      </p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h3>We Install the Skill Suite on the Associate's Claude Desktop</h3>
+            <p>We copy the four AI skill modules into the associate's local Claude installation. Each skill is a set of AI instructions — a SKILL.md file — that tells Claude exactly how to behave when it's working leads, sourcing buyers, running conquest, or managing the pipeline. The install takes about 20 minutes. We walk them through it live.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h3>Associate Runs One-Time Dealer Setup</h3>
+            <p>On first run, Claude asks 8 questions: their name, dealership name, phone number, email, inventory URL, financing partners, trade-in tool link, and their market city. This creates a dealer-profile.md file on their computer. Every session after that, Claude loads the profile silently — the associate never has to enter their info again.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h3>Claude Reads Their Leads and Surfaces What's Due Today</h3>
+            <p>At the start of every session, Claude automatically reads leads.csv and checks for follow-ups due today. It surfaces them before asking what to do — so the associate sees "3 leads need follow-up today" before they've even typed anything. No forgetting. No dropped balls.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h3>Associate Tells Claude What to Work</h3>
+            <p>The associate gives Claude a plain-English command — "scan Reddit for buyers in Chandler", "work my dead leads", "pull private sellers near Gilbert", "send follow-up to Mike about the Camry". Claude does the research, builds the message, and shows a full draft before anything is sent. Nothing fires without associate approval.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h3>Outreach Goes Out — Automatically Where It Can, Draft Where It Can't</h3>
+            <p>iMessages send automatically via the iMessage MCP tool. Gmail drafts are created automatically — the associate just opens Gmail and hits Send. For Reddit, Twitter, and OfferUp, Claude writes the reply and the associate pastes it in themselves. Everything is logged the moment it's approved.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <h3>Pipeline Updates in Real Time</h3>
+            <p>Every outreach action — draft created, iMessage sent, follow-up scheduled — is written to leads.csv automatically. The associate can ask "show my pipeline" at any time to see the full list by status: NEW, CONTACTED, RESPONDED, APPOINTMENT, CLOSED, DEAD. No manual logging. No forgetting to update the CRM.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ CAR SALES DEEP DIVE ════════════════════════════════════ -->
+  <section id="car-sales">
+    <div class="container">
+      <div class="deep-dive">
+        <div class="deep-copy">
+          <p class="section-label">Module 1 — Car Sales AI</p>
+          <h2>Turn Every Lead Into a Live Conversation</h2>
+          <p>
+            The Car Sales AI module handles the full outbound sales cycle — from importing a raw lead list to sending the
+            follow-up text three days later. The associate gives Claude a name, a phone number or email, and a link to
+            the car they were looking at. Claude does the rest.
+          </p>
+          <p>
+            Claude visits the inventory URL, pulls real specs — year, make, model, trim, price, color, mileage, features —
+            and builds a complete car package email with financing estimates using the dealership's actual lending partners.
+            Then it writes a personalized iMessage to the client's phone saying their info is in their inbox.
+          </p>
+          <p>
+            The associate gets their own iMessage too: a summary of the draft with one instruction — open Gmail and hit Send.
+            That's the only step they do manually.
+          </p>
+          <ul class="feature-list">
+            <li>Works hot leads, warm leads, paid leads, and cold dead leads with different outreach angles for each</li>
+            <li>Pulls live car specs from any dealership inventory URL — no manual copy-paste</li>
+            <li>Generates full HTML email packages with financing estimates, trade-in prompt, and next steps</li>
+            <li>Sends iMessage to the client alerting them to check their email</li>
+            <li>Sends iMessage to the associate with a summary and a reminder to hit Send in Gmail</li>
+            <li>Logs every lead action to leads.csv automatically — no manual CRM entry</li>
+            <li>Batch import: paste a list of 20 leads and Claude works through them one by one</li>
+            <li>Follow-up sequences built in — Claude schedules the next touch and surfaces it the next session</li>
+          </ul>
+        </div>
+        <div>
+          <div class="code-block">
+            <div class="comment"># Associate's morning workflow</div>
+            <br>
+            <div class="green">✅ Loaded profile — Cameron | Chapman BMW Chandler</div>
+            <div class="green">📋 3 follow-ups due today:</div>
+            <div class="white">   → Mike Torres | 2024 Accord | follow-up #2</div>
+            <div class="white">   → Jessica L. | 2023 RAV4 | re-engage (7 days cold)</div>
+            <div class="white">   → Danny M. | 2022 F-150 | post-test drive</div>
+            <br>
+            <div class="comment"># Associate types:</div>
+            <div class="label">"work my dead leads"</div>
+            <br>
+            <div class="comment"># Claude responds:</div>
+            <div class="white">Found 14 DEAD leads in your tracker.</div>
+            <div class="white">Starting with Mike Torres — last contact 18 days ago.</div>
+            <br>
+            <div class="label">--- DRAFT MESSAGE ---</div>
+            <div class="white">TO: Mike Torres | (480) 555-0192</div>
+            <div class="white">METHOD: iMessage</div>
+            <br>
+            <div class="white">Hey Mike! It's Cameron from Chapman BMW.</div>
+            <div class="white">Still thinking about the X5? We just got a</div>
+            <div class="white">2024 in with the M Sport package you liked —</div>
+            <div class="white">$67,490. Happy to hold it for a test drive</div>
+            <div class="white">this week if you want first look. 🔑</div>
+            <br>
+            <div class="label">--- END DRAFT ---</div>
+            <div class="green">Send? (yes / edit)</div>
+          </div>
+          <div class="code-block mt-2">
+            <div class="green">✅ iMessage sent to Mike Torres</div>
+            <div class="green">📱 Confirmation sent to your phone</div>
+            <div class="green">📋 Logged → leads.csv | Status: CONTACTED</div>
+            <div class="white">Next follow-up: in 4 days if no response</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ IMESSAGE + EMAIL ════════════════════════════════════ -->
+  <section id="imessage-email">
+    <div class="container">
+      <p class="section-label">How Outreach Actually Works</p>
+      <h2>iMessage + Email — Here's Exactly What the AI Sends and What It Doesn't</h2>
+      <p class="section-intro">
+        We're honest about what the system can and can't do automatically. Here's the exact channel matrix so you know
+        what fires on its own versus what needs a tap from the associate.
+      </p>
+      <table class="channel-table mt-2">
+        <thead>
+          <tr>
+            <th>Channel</th>
+            <th>What the AI Does</th>
+            <th>What the Associate Does</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>iMessage</strong></td>
+            <td>Sends automatically via Mac Messages — fires the moment the associate approves the draft</td>
+            <td>Nothing — it's already sent</td>
+            <td><span class="badge-auto">Fully Auto</span></td>
+          </tr>
+          <tr>
+            <td><strong>Gmail / Email</strong></td>
+            <td>Creates a complete formatted draft in Gmail — subject, body, car package, signature</td>
+            <td>Opens Gmail, reviews it, hits Send</td>
+            <td><span class="badge-manual">One Tap</span></td>
+          </tr>
+          <tr>
+            <td><strong>Reddit Reply</strong></td>
+            <td>Writes the full reply text — personalized to what the person posted</td>
+            <td>Copies and pastes into Reddit</td>
+            <td><span class="badge-manual">Copy/Paste</span></td>
+          </tr>
+          <tr>
+            <td><strong>Twitter/X DM</strong></td>
+            <td>Writes the full DM text</td>
+            <td>Sends from their own Twitter account</td>
+            <td><span class="badge-manual">Copy/Paste</span></td>
+          </tr>
+          <tr>
+            <td><strong>Craigslist Email</strong></td>
+            <td>Creates a Gmail draft addressed to the Craigslist relay address</td>
+            <td>Opens Gmail, hits Send</td>
+            <td><span class="badge-manual">One Tap</span></td>
+          </tr>
+          <tr>
+            <td><strong>OfferUp / FB Message</strong></td>
+            <td>Writes the message text</td>
+            <td>Sends from their own OfferUp or Facebook account</td>
+            <td><span class="badge-manual">Copy/Paste</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:1.25rem;">
+        <strong style="color:var(--text)">Why this matters:</strong> The system never auto-posts to Reddit, Twitter, or social platforms on the associate's behalf.
+        Every public post and every DM requires the associate to be the one pressing send from their own account.
+        iMessage and Gmail drafts are the only two fully automated or near-automated channels — and even those require draft approval first.
+      </p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ BUYER LEADS ════════════════════════════════════ -->
+  <section id="buyer-leads">
+    <div class="container">
+      <p class="section-label">Module 2 — Buyer Lead Sourcing</p>
+      <h2>Find People Who Are Actively Looking to Buy — Right Now</h2>
+      <p class="section-intro">
+        Every day, hundreds of people in your market post online that they need a car. They're on Reddit asking for recommendations.
+        They're posting Craigslist Wanted ads. They're tweeting about being in the market. Nobody from your dealership is watching.
+        The Buyer Lead Sourcing module changes that.
+      </p>
+
+      <div class="deep-dive">
+        <div class="deep-copy">
+          <h3 style="font-size:1.3rem; color:var(--white); margin-bottom:1rem;">Three Buyer Pools We Work</h3>
+          <p><strong style="color:var(--text)">Pool 1 — Active Shoppers:</strong> People who have publicly posted that they're looking to buy a car. These are the warmest leads you'll ever find — they've self-identified, they've stated their budget, and they're actively deciding right now.</p>
+          <p style="margin-top:0.75rem;"><strong style="color:var(--text)">Pool 2 — Subprime / Bad Credit Buyers:</strong> People who need a car but think they can't get financed. Reddit and automotive forums are full of them — "520 credit score, need a car for work," "had a repo 2 years ago, what are my options?" These buyers convert extremely well when approached with a second-chance finance angle from a dealership that actually has lending solutions for them.</p>
+          <p style="margin-top:0.75rem;"><strong style="color:var(--text)">Pool 3 — Your Own Denied &amp; Dead Leads:</strong> The dealership's existing leads.csv is a goldmine. Denied finance leads from 6 months ago may now qualify. Dead leads who went cold in winter may be ready now. Claude works them with reactivation messages timed to what actually moves the needle.</p>
+
+          <ul class="feature-list" style="margin-top:1.5rem;">
+            <li>Scans Reddit for buyer intent posts in your market city and surrounding areas</li>
+            <li>Pulls Craigslist Wanted section — people who posted what they're looking for</li>
+            <li>Monitors Twitter/X for car shopping signals in your geo</li>
+            <li>Searches OfferUp and Facebook Marketplace WTB (Want to Buy) posts</li>
+            <li>Subprime-specific search across Reddit and finance forums for bad credit buyers</li>
+            <li>Works denied finance leads from leads.csv with "second chance" reactivation messages</li>
+            <li>All discovered leads are imported into the CRM tracker automatically</li>
+            <li>Personalized outreach built for every lead based on what they actually posted</li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.75rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;">Buyer Intent Sources</p>
+          <div class="source-grid">
+            <div class="source-card">
+              <div class="platform">Reddit</div>
+              <div class="examples">"What car should I buy under $20k?" / "Looking for a reliable SUV" / "520 credit score, need a car"</div>
+            </div>
+            <div class="source-card">
+              <div class="platform">Craigslist Wanted</div>
+              <div class="examples">"Looking for reliable SUV, cash buyer" / "Need a truck under $15k, can pay today"</div>
+            </div>
+            <div class="source-card">
+              <div class="platform">Twitter / X</div>
+              <div class="examples">"Car shopping in Chandler, any recs?" / "Finally ready to trade in my car 🙏"</div>
+            </div>
+            <div class="source-card">
+              <div class="platform">OfferUp WTB</div>
+              <div class="examples">"Want to Buy: Camry or similar" / "Looking for Honda in good condition"</div>
+            </div>
+            <div class="source-card">
+              <div class="platform">Facebook WTB</div>
+              <div class="examples">Facebook Marketplace Want to Buy posts in your local market groups</div>
+            </div>
+            <div class="source-card">
+              <div class="platform">Your Own Leads</div>
+              <div class="examples">Denied finance, dead leads, test drive no-shows — all in leads.csv, all workable</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ CONQUEST ════════════════════════════════════ -->
+  <section id="conquest">
+    <div class="container">
+      <p class="section-label">Module 3 — Conquest Leads</p>
+      <h2>Turn Private Sellers Into Trade-In Deals</h2>
+      <p class="section-intro">
+        Every private seller listing in your market is a missed opportunity. That person selling a 2019 Civic on Craigslist
+        might be trying to fund their next car purchase. The conquest module finds them, profiles their situation, and drafts
+        the right approach — trade-in offer, direct purchase, or upgrade pitch — before any other dealership calls them.
+      </p>
+
+      <div class="deep-dive">
+        <div>
+          <div class="code-block">
+            <div class="comment"># Associate says:</div>
+            <div class="label">"pull private sellers near Gilbert"</div>
+            <br>
+            <div class="comment"># Claude finds 8 listings, previews one:</div>
+            <br>
+            <div class="white">📍 2019 Honda Accord Sport — $16,500</div>
+            <div class="white">   Posted: Craigslist, Gilbert AZ — 2 days ago</div>
+            <div class="white">   87k miles | "Selling to upgrade, need something newer"</div>
+            <br>
+            <div class="green">Angle: TRADE-IN FLIP</div>
+            <div class="comment">Seller wants to upgrade — perfect for inventory + trade offer</div>
+            <br>
+            <div class="label">--- DRAFT (iMessage) ---</div>
+            <div class="white">Hey! Saw your Accord on CL — beautiful car.</div>
+            <div class="white">I'm with Chapman BMW in Chandler. If you're</div>
+            <div class="white">thinking about upgrading, we can take it in</div>
+            <div class="white">on trade and skip the private sale headache.</div>
+            <div class="white">Want a quick offer? Takes 5 min. 🤝</div>
+            <div class="label">--- END DRAFT ---</div>
+            <br>
+            <div class="green">Send? (yes / edit / skip)</div>
+          </div>
+        </div>
+        <div class="deep-copy">
+          <h3 style="font-size:1.3rem; color:var(--white); margin-bottom:1rem;">Three Conquest Angles — Pre-Built for Each Situation</h3>
+          <p><strong style="color:var(--text)">Trade-In Flip:</strong> Seller's post mentions upgrading, newer car, or "need something bigger/newer/more reliable." We pitch the trade-in — skip the private sale stress, get a fair offer, roll it into something new.</p>
+          <p style="margin-top:0.75rem;"><strong style="color:var(--text)">Purchase Offer:</strong> Seller just wants out of the car — no upgrade mention. We make a direct purchase offer. Fast cash, no strangers coming to their house, no lowballers. Acquisition for dealer inventory.</p>
+          <p style="margin-top:0.75rem;"><strong style="color:var(--text)">Replacement Sell:</strong> Seller's post mentions a reason they're selling — moving, job change, life event. We empathize and ask if they'll need another vehicle soon. Turns a seller into a buyer.</p>
+
+          <ul class="feature-list" style="margin-top:1.5rem;">
+            <li>Scans Craigslist, Facebook Marketplace, and OfferUp for private seller listings in your market</li>
+            <li>Auto-detects which angle fits the listing based on seller's own language</li>
+            <li>Three message templates per angle — never sounds like a blast</li>
+            <li>If phone number visible: iMessage draft. If email only: Gmail draft to CL relay</li>
+            <li>Conquest batch: 10+ seller contacts with outreach drafts — available as a standalone lead product</li>
+            <li>Every contact logged to leads.csv as Lead Type: CONQUEST</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ CRM ════════════════════════════════════ -->
+  <section id="crm">
+    <div class="container">
+      <p class="section-label">Module 4 — Pipeline &amp; CRM</p>
+      <h2>A Live Sales Pipeline That Updates Itself</h2>
+      <p class="section-intro">
+        Every lead interaction — draft created, iMessage sent, email opened, follow-up scheduled — is automatically written
+        to a local leads.csv file. No manual CRM entry. No forgetting to log a call. No stale data.
+      </p>
+
+      <div class="deep-dive">
+        <div class="deep-copy">
+          <h3 style="font-size:1.3rem; color:var(--white); margin-bottom:1rem;">What the Tracker Does Automatically</h3>
+          <ul class="feature-list">
+            <li>Logs every new lead with name, phone, email, car of interest, source, and date</li>
+            <li>Updates status automatically: NEW → CONTACTED → RESPONDED → APPOINTMENT → CLOSED / DEAD</li>
+            <li>Sets a follow-up date every time a message goes out — surfaces it next session</li>
+            <li>At session start, shows today's follow-up list before anything else</li>
+            <li>Associate can ask "show my pipeline" for a full status breakdown at any time</li>
+            <li>Tracks lead source: BUYER-HUNT, SUBPRIME, CONQUEST, PAID, DEAD-REACTIVATION</li>
+            <li>Tracks channel: IMESSAGE, EMAIL, REDDIT, CRAIGSLIST, TWITTER, OFFERMUP</li>
+            <li>All data is local — no cloud, no third-party access, no data sharing</li>
+          </ul>
+          <p style="margin-top:1.5rem; color:var(--muted); font-size:0.92rem;">
+            For dealerships already running VinSolutions, DealerSocket, or another CRM:
+            we offer a one-time CRM export service ($500) to map the leads.csv columns into a
+            format compatible with your existing platform. The local tracker still runs in parallel — it's faster and always in sync.
+          </p>
+        </div>
+        <div>
+          <div class="code-block">
+            <div class="comment"># leads.csv — what it looks like</div>
+            <br>
+            <div class="label">Date,Lead Name,Phone,Email,Car Interest,</div>
+            <div class="label">Source,Channel,Status,Follow-Up,Notes</div>
+            <br>
+            <div class="white">2026-02-28,Mike Torres,(480)555-0192,</div>
+            <div class="white">mike@email.com,2024 BMW X5,PAID,</div>
+            <div class="green">IMESSAGE,CONTACTED</div>
+            <div class="white">2026-03-03,"Interested in M Sport"</div>
+            <br>
+            <div class="white">2026-02-27,Sarah K.,(602)555-8841,</div>
+            <div class="white">—,Honda Accord (CL Wanted),</div>
+            <div class="white">BUYER-HUNT,EMAIL,</div>
+            <div class="gold">DRAFT</div>
+            <div class="white">2026-03-01,"Budget $20k, cash buyer"</div>
+            <br>
+            <div class="white">2026-02-25,Dan &amp; Priya M.,—,</div>
+            <div class="white">privateseller@gmail.com,</div>
+            <div class="white">2019 Accord (Conquest),CONQUEST,</div>
+            <div class="white">EMAIL,</div>
+            <div class="green">RESPONDED</div>
+            <div class="white">2026-03-02,"Trade-in interested"</div>
+            <br>
+            <div class="comment"># Associate types: "show my pipeline"</div>
+            <br>
+            <div class="green">📊 Pipeline Summary — Feb 28</div>
+            <div class="white">  NEW:         4 leads</div>
+            <div class="white">  CONTACTED:   11 leads</div>
+            <div class="white">  RESPONDED:   3 leads</div>
+            <div class="white">  APPOINTMENT: 2 leads</div>
+            <div class="red">  FOLLOW-UPS DUE TODAY: 3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ PRICING ════════════════════════════════════ -->
+  <section id="pricing">
+    <div class="container">
+      <p class="section-label">Pricing</p>
+      <h2>Simple Pricing. No Hidden Platform Fees.</h2>
+      <p class="section-intro">
+        You pay us once to build and install the system. Associates pay Anthropic directly for Claude Pro or Max
+        (starting at $20/mo) — we don't mark that up. No per-seat SaaS fees, no annual contracts, no surprise charges.
+      </p>
+
+      <div class="pricing-grid">
+        <!-- Tier 1 -->
+        <div class="price-card">
+          <div class="price-tier">Tier 1</div>
+          <div class="price-name">Single Associate Setup</div>
+          <div class="price-amount">$500 <span>one-time</span></div>
+          <div class="price-sub">For individual sales associates at any dealership</div>
+          <ul class="price-includes">
+            <li>Full skill suite installed on associate's Claude Desktop</li>
+            <li>Dealer profile configuration (inventory URL, financing partners, etc.)</li>
+            <li>leads.csv initialized and ready to work</li>
+            <li>45-minute live walkthrough of every command</li>
+            <li>PDF quick-reference command guide</li>
+            <li>30 days email support after install</li>
+          </ul>
+          <a href="#contact" class="price-cta outline">Get Started</a>
+        </div>
+
+        <!-- Tier 2 (featured) -->
+        <div class="price-card featured">
+          <div class="featured-badge">Most Popular</div>
+          <div class="price-tier">Tier 2</div>
+          <div class="price-name">Full Dealership Team Setup</div>
+          <div class="price-amount">$1,500 <span>+ $200/associate/mo</span></div>
+          <div class="price-sub">For dealerships running the whole floor on the system</div>
+          <ul class="price-includes">
+            <li>Everything in Tier 1 for up to 10 associates</li>
+            <li>Additional associates: $150 each</li>
+            <li>Custom dealership branding baked into all templates</li>
+            <li>Shared pipeline with manager-level view across the team</li>
+            <li>Monthly 1-hour group training session</li>
+            <li>System updates as the skill suite improves</li>
+            <li>Priority support — 24-hour response</li>
+          </ul>
+          <a href="#contact" class="price-cta">Get Started</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="price-card">
+          <div class="price-tier">Tier 3</div>
+          <div class="price-name">White Label License</div>
+          <div class="price-amount">$3,000 <span>/month per market</span></div>
+          <div class="price-sub">For dealer groups who want a market lock</div>
+          <ul class="price-includes">
+            <li>Exclusive rights in one city — no other dealership in your market gets the system</li>
+            <li>Unlimited associates</li>
+            <li>Custom branding as "[Dealership]'s AI Sales System"</li>
+            <li>Monthly performance review — leads generated, pipeline report</li>
+            <li>First access to new features before any other client</li>
+            <li>Quarterly exclusivity renewal — first right of refusal</li>
+          </ul>
+          <a href="#contact" class="price-cta outline">Contact for Licensing</a>
+        </div>
+      </div>
+
+      <!-- Lead Packages -->
+      <div style="margin-top:5rem;">
+        <p class="section-label">Lead Products</p>
+        <h2>Buy Leads Directly — No System Required</h2>
+        <p class="section-intro">
+          We also source and sell dealer-ready leads directly. These are real buyer-intent leads screened from live online
+          posts — prescreened, categorized, and packaged with a ready-to-send outreach draft.
+          You don't need the AI system installed to buy these.
+        </p>
+
+        <div class="lead-table-wrap">
+          <table class="lead-table">
+            <thead>
+              <tr>
+                <th>Package</th>
+                <th>What You Get</th>
+                <th>Best For</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Standard Lead</strong></td>
+                <td>Buyer intent lead — name, source, what they're looking for, original post</td>
+                <td>High-volume, price-sensitive outreach</td>
+                <td class="price-range">$50–$100 / lead</td>
+              </tr>
+              <tr>
+                <td><strong>Hot Lead</strong></td>
+                <td>Verified phone or email + high intent signal + outreach draft ready to send</td>
+                <td>Associates who want to dial or text immediately</td>
+                <td class="price-range">$100–$200 / lead</td>
+              </tr>
+              <tr>
+                <td><strong>Exclusive Hot Lead</strong></td>
+                <td>Same as Hot — but sold to ONE dealership only, never recycled</td>
+                <td>Dealerships who want no competition on each lead</td>
+                <td class="price-range">$150–$300 / lead</td>
+              </tr>
+              <tr>
+                <td><strong>Conquest Batch</strong></td>
+                <td>10+ private seller listings in your market with outreach drafts for each</td>
+                <td>Conquest strategy without doing the search yourself</td>
+                <td class="price-range">$500 / batch</td>
+              </tr>
+              <tr>
+                <td><strong>Subprime Batch</strong></td>
+                <td>10+ bad credit / second-chance finance buyer leads + outreach drafts</td>
+                <td>Dealerships with strong subprime lending relationships</td>
+                <td class="price-range">$500 / batch</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:2.5rem; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:2rem;">
+          <h3 style="font-size:1.2rem; color:var(--white); margin-bottom:0.75rem;">Exclusive Lead Retainer</h3>
+          <p style="color:var(--muted); font-size:0.95rem; margin-bottom:1.25rem;">
+            Lock your market. We generate and deliver a fixed number of exclusive hot leads every month to one dealership.
+            Same-market competitors don't get them. Each lead comes with name, source, vehicle interest, contact info, and a ready-to-send outreach draft.
+          </p>
+          <div style="display:flex; gap:2rem; flex-wrap:wrap;">
+            <div style="flex:1; min-width:200px; background:var(--dark); border:1px solid var(--border); border-radius:10px; padding:1.25rem; text-align:center;">
+              <div style="font-size:0.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem;">10 Exclusive Hot Leads/mo</div>
+              <div style="font-size:2rem; font-weight:800; color:var(--white);">$1,500<span style="font-size:1rem; color:var(--muted);">/mo</span></div>
+            </div>
+            <div style="flex:1; min-width:200px; background:var(--dark); border:1px solid rgba(230,51,41,0.3); border-radius:10px; padding:1.25rem; text-align:center;">
+              <div style="font-size:0.75rem; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem;">20 Exclusive Hot Leads/mo</div>
+              <div style="font-size:2rem; font-weight:800; color:var(--white);">$2,500<span style="font-size:1rem; color:var(--muted);">/mo</span></div>
+            </div>
+            <div style="flex:1; min-width:200px; background:var(--dark); border:1px solid var(--border); border-radius:10px; padding:1.25rem; text-align:center;">
+              <div style="font-size:0.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem;">30 Exclusive Hot Leads/mo</div>
+              <div style="font-size:2rem; font-weight:800; color:var(--white);">$3,000<span style="font-size:1rem; color:var(--muted);">/mo</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add-ons -->
+        <div style="margin-top:2.5rem;">
+          <h3 style="font-size:1.15rem; color:var(--white); margin-bottom:1.25rem;">Add-On Services</h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem;">
+            <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.92rem; color:var(--text);">Extra associate installs (beyond included)</span>
+              <span style="color:var(--green); font-weight:700; white-space:nowrap; margin-left:1rem;">$150/assoc</span>
+            </div>
+            <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.92rem; color:var(--text);">Custom HTML email template (branded)</span>
+              <span style="color:var(--green); font-weight:700; white-space:nowrap; margin-left:1rem;">$250</span>
+            </div>
+            <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.92rem; color:var(--text);">Custom iMessage sequence (branded cadence)</span>
+              <span style="color:var(--green); font-weight:700; white-space:nowrap; margin-left:1rem;">$150</span>
+            </div>
+            <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.92rem; color:var(--text);">CRM export to VinSolutions / DealerSocket</span>
+              <span style="color:var(--green); font-weight:700; white-space:nowrap; margin-left:1rem;">$500</span>
+            </div>
+            <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.92rem; color:var(--text);">Monthly manager pipeline report</span>
+              <span style="color:var(--green); font-weight:700; white-space:nowrap; margin-left:1rem;">$100/mo</span>
+            </div>
+            <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.92rem; color:var(--text);">Done-for-you outreach (we run it, not the associate)</span>
+              <span style="color:var(--green); font-weight:700; white-space:nowrap; margin-left:1rem;">$750/mo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ WHO IT'S FOR ════════════════════════════════════ -->
+  <section id="who">
+    <div class="container">
+      <p class="section-label">Who It's For</p>
+      <h2>This System Was Built for Real People on Real Dealership Floors</h2>
+      <p class="section-intro">
+        We didn't build this for tech companies. We built it for the person who gets to the lot at 8 AM and needs to be
+        talking to buyers by 9. Here's who it's actually designed for.
+      </p>
+      <div class="persona-grid">
+        <div class="persona-card">
+          <div class="persona-title">Individual Associate</div>
+          <h3>The Associate Who Runs Their Own Book</h3>
+          <p>You work the floor, you work your leads, and you want a system that makes you faster than every other rep in the building. The $500 setup gets you running same day. You own your leads. You own your pipeline. Nobody else has access.</p>
+        </div>
+        <div class="persona-card">
+          <div class="persona-title">Sales Manager</div>
+          <h3>The Manager Who Needs the Whole Floor Moving</h3>
+          <p>You've got 6, 8, 10 reps and half of them aren't logging their leads properly. The Team Setup puts all of them on the same system, gives you a shared pipeline view, and stops leads from falling through the cracks without adding another platform for everyone to ignore.</p>
+        </div>
+        <div class="persona-card">
+          <div class="persona-title">Dealer Principal / GM</div>
+          <h3>The Operator Who Wants the Tech Advantage</h3>
+          <p>You run one or more locations and you're watching margins tighten. The White Label license locks out every other dealer in your market from using this system. Your floor gets it. Competitors don't. That's a real competitive moat — not a feature checklist.</p>
+        </div>
+        <div class="persona-card">
+          <div class="persona-title">Dealer Group / DSO</div>
+          <h3>Multi-Location Operations</h3>
+          <p>If you operate across multiple markets, we can lock multiple cities simultaneously. Each location gets the system deployed, each market gets exclusivity. Quoted per market — contact us for multi-market pricing.</p>
+        </div>
+        <div class="persona-card">
+          <div class="persona-title">Subprime / BHPH Dealers</div>
+          <h3>Buy Here Pay Here &amp; Second-Chance Finance</h3>
+          <p>The subprime buyer pool is massive and almost completely untapped on social platforms. If you have lenders who work with challenged credit, we can source and deliver a consistent stream of buyers who are actively looking and know they need a second-chance lender.</p>
+        </div>
+        <div class="persona-card">
+          <div class="persona-title">Internet Sales Department</div>
+          <h3>High-Volume Lead Teams</h3>
+          <p>If you're running a BDC or internet sales team, the batch import and bulk outreach features are built for you. Import 50 paid leads, let Claude work through them in sequence, and have drafts ready for every one of them before lunch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ REQUIREMENTS ════════════════════════════════════ -->
+  <section id="requirements">
+    <div class="container">
+      <p class="section-label">Requirements</p>
+      <h2>What You Need to Run This System</h2>
+      <p class="section-intro">
+        We designed the system around tools most associates already have or can get in 10 minutes.
+        No enterprise IT involvement required.
+      </p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:1.5rem; margin-top:3rem;">
+        <div class="problem-card">
+          <div class="problem-icon">🤖</div>
+          <h3>Claude Desktop + Claude Pro or Max</h3>
+          <p>Free to download from claude.ai. Claude Pro is $20/mo per associate — Claude Max is $100/mo for heavy users. Associates pay this directly to Anthropic. We don't mark it up.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">💻</div>
+          <h3>Mac (Recommended) or Windows PC</h3>
+          <p>Mac is recommended — iMessage sending works natively via the Mac Messages app. Windows users can run the system for everything except automated iMessage sends (they get drafts instead).</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">📧</div>
+          <h3>Gmail Account</h3>
+          <p>The system creates email drafts in Gmail. The associate just opens Gmail and hits Send. Any Gmail account works — personal or work.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">📱</div>
+          <h3>iPhone (for iMessage Auto-Send)</h3>
+          <p>To send iMessages automatically, the associate needs an iPhone or Mac signed into Apple Messages. If they're on Android, the system produces SMS drafts they copy and send themselves.</p>
+        </div>
+      </div>
+      <p style="margin-top:2rem; font-size:0.9rem; color:var(--muted); text-align:center;">
+        That's it. No server setup. No IT department. No cloud accounts. The whole system runs locally on the associate's computer.
+      </p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ FAQ ════════════════════════════════════ -->
+  <section id="faq">
+    <div class="container">
+      <p class="section-label">FAQ</p>
+      <h2>Every Question We've Been Asked</h2>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <div class="faq-q">Does the associate need a separate Claude subscription?</div>
+          <div class="faq-a">Yes — each associate needs either Claude Pro ($20/mo) or Claude Max ($100/mo). They pay this directly to Anthropic at claude.ai. We don't handle that payment and we don't mark it up. Think of it like paying for Microsoft Word separately from an IT setup fee.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">What's the difference between Claude Pro and Claude Max for this system?</div>
+          <div class="faq-a">Claude Pro is great for associates running 1–3 lead campaigns per day — standard outreach, following up on a lead list, working a conquest batch. Claude Max is unlimited usage — better for heavy users doing batch imports of 20+ leads daily, running full pipeline management, and using all four modules in the same session. For a high-volume BDC or internet sales team, Max is the right call.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Will this work with our existing CRM (VinSolutions, DealerSocket, etc.)?</div>
+          <div class="faq-a">The system has its own built-in CSV tracker that works standalone — no integration needed. For teams that also need data in an existing CRM, we offer a one-time CRM export service ($500) to map the leads.csv output into a format compatible with your platform. The local tracker still runs in parallel and is always up to date.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Where is our lead data stored? Who has access to it?</div>
+          <div class="faq-a">All data is local — it lives in files on the associate's computer (leads.csv, dealer-profile.md). Nothing is uploaded to a cloud server. Nothing is sent to us. We don't have access to any of their leads or pipeline data at any time. If the associate wants to back up their leads.csv, they just copy the file anywhere they want.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">What happens if the associate gets a new computer or switches Claude accounts?</div>
+          <div class="faq-a">Nothing is stored in the cloud, so switching machines is just a reinstall. The lead data (leads.csv) and dealer profile (dealer-profile.md) are local files — they copy those over to the new machine, and the system picks up exactly where it left off. The reinstall itself takes about 20 minutes.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Does the system auto-send messages without the associate approving them?</div>
+          <div class="faq-a">No. Every message goes through a draft → review → approve flow. Claude shows the full message before anything is sent and waits for the associate to say yes. The only thing that fires automatically after approval is the iMessage send — once the associate confirms, it sends. Gmail drafts still require the associate to open Gmail and click Send themselves.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Is this legal? What about TCPA and CAN-SPAM?</div>
+          <div class="faq-a">The system drafts messages — the associate sends them. It's no different from using a template library. It does not auto-spam anyone, it does not blast mass texts without approval, and it requires the associate to approve every outreach before it goes. For SMS specifically: TCPA rules apply the same as any outreach — the associate should follow their dealership's compliance guidelines. We recommend only texting people who have provided a number in a buying context.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Can this post to Reddit or Twitter automatically?</div>
+          <div class="faq-a">No — and we think that's actually the right call. The system writes the reply or DM text and presents it for review, but the associate copies and pastes it themselves from their own account. Automated posting to Reddit or Twitter would violate those platforms' terms of service and would also look like a bot. The manual paste keeps it human, keeps it real, and keeps the associate's account safe.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">How long does the install take?</div>
+          <div class="faq-a">The technical install takes about 20 minutes. The live walkthrough session (included) is 45 minutes — we show the associate how to use every command, run through a sample lead, and make sure they're comfortable. Most associates are sending their first real lead within the first hour after the walkthrough ends.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Do you offer a trial or demo?</div>
+          <div class="faq-a">We'll do a live demo call where we walk through the system in real time — you can see exactly what it does before paying anything. Contact us to schedule one. There's no free trial install since the install itself takes real time to set up, but the demo shows the full picture.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">What markets are you currently locking for White Label?</div>
+          <div class="faq-a">We're currently onboarding clients in the Phoenix metro area (Chandler, Gilbert, Mesa, Tempe, Scottsdale, Peoria, Surprise) and expanding to other major markets. If you want exclusivity in your market, reach out now — once a market is locked for one client, competitors in that metro are blocked for the duration of the license.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">How do the leads you sell directly compare to Cars.com or AutoTrader leads?</div>
+          <div class="faq-a">Very differently. Paid leads from Cars.com and AutoTrader are submitted forms — the buyer filled out a generic inquiry and it got sold to 3–5 dealerships simultaneously. Our buyer leads are people who posted publicly that they're in the market — we find them before anyone contacts them, and the outreach is the first response they get. The exclusive hot lead tier means no other dealership gets the same lead.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ CONTACT ════════════════════════════════════ -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <p class="section-label" style="text-align:center;">Get Started</p>
+        <h2>Ready to Put AI on Your Sales Floor?</h2>
+        <p>
+          We schedule installs within 1–2 business days. Tell us which tier you're interested in and we'll get back to you same day to schedule
+          a demo call or go straight to install — your call.
+        </p>
+        <div class="btn-group">
+          <a href="mailto:camjohn816@gmail.com?subject=NMD Solutions — Getting Started" class="btn-primary">Email Us to Get Started →</a>
+          <a href="https://github.com/nmdzaza/car-sales-suite" target="_blank" rel="noopener" class="btn-secondary">View on GitHub</a>
+        </div>
+        <div class="contact-details">
+          <div class="contact-item">
+            📧 <a href="mailto:camjohn816@gmail.com">camjohn816@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            📍 Phoenix Metro / Chandler, AZ
+          </div>
+          <div class="contact-item">
+            🕐 Response within a few hours — usually faster
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust signals -->
+      <div style="margin-top:4rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1.5rem; text-align:center;">
+        <div>
+          <div style="font-size:2rem; margin-bottom:0.5rem;">🔒</div>
+          <h4 style="color:var(--white); font-size:0.95rem; margin-bottom:0.4rem;">Your Data Stays Local</h4>
+          <p style="font-size:0.85rem; color:var(--muted);">All lead data lives on the associate's computer. We never see it.</p>
+        </div>
+        <div>
+          <div style="font-size:2rem; margin-bottom:0.5rem;">⚡</div>
+          <h4 style="color:var(--white); font-size:0.95rem; margin-bottom:0.4rem;">Same-Day Install</h4>
+          <p style="font-size:0.85rem; color:var(--muted);">System is live and sending leads the same day we install it.</p>
+        </div>
+        <div>
+          <div style="font-size:2rem; margin-bottom:0.5rem;">🎯</div>
+          <h4 style="color:var(--white); font-size:0.95rem; margin-bottom:0.4rem;">No Long-Term Contracts</h4>
+          <p style="font-size:0.85rem; color:var(--muted);">Tier 1 is one-time. Tier 2 and 3 are month-to-month after setup.</p>
+        </div>
+        <div>
+          <div style="font-size:2rem; margin-bottom:0.5rem;">🏁</div>
+          <h4 style="color:var(--white); font-size:0.95rem; margin-bottom:0.4rem;">Built for Car Dealerships</h4>
+          <p style="font-size:0.85rem; color:var(--muted);">Every part of this system was designed specifically for automotive sales — not adapted from something else.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ FOOTER ════════════════════════════════════ -->
+  <footer>
+    <div class="footer-logo">NMD<span>.</span>Solutions</div>
+    <p style="color:var(--muted); font-size:0.85rem;">AI Sales Systems for Car Dealerships · Phoenix Metro, AZ</p>
+    <div class="footer-links">
+      <a href="#what-we-do">What We Do</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="mailto:camjohn816@gmail.com">Contact</a>
+      <a href="https://github.com/nmdzaza/car-sales-suite" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════ FAQ JSON-LD ════════════════════════════════════ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does the associate need a separate Claude subscription?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes — each associate needs either Claude Pro ($20/mo) or Claude Max ($100/mo). They pay this directly to Anthropic at claude.ai. We don't handle that payment and don't mark it up."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where is our lead data stored?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All data is local — it lives in files on the associate's computer. Nothing is uploaded to a cloud server. We don't have access to any lead or pipeline data at any time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the system auto-send messages without approval?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Every message goes through a draft → review → approve flow. Claude shows the full message before anything is sent and waits for the associate to confirm."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does the install take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The technical install takes about 20 minutes. The included live walkthrough session is 45 minutes. Most associates are sending their first lead within the first hour after walkthrough."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will this work with our existing CRM?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The system has its own built-in CSV tracker that works standalone. For integration with VinSolutions, DealerSocket, or other CRMs, we offer a one-time export service for $500."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- ════════════════════════════════════ SERVICE JSON-LD ════════════════════════════════════ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "NMD Solutions Car Dealership AI Sales System",
+    "provider": {
+      "@type": "Organization",
+      "name": "NMD Solutions",
+      "email": "camjohn816@gmail.com",
+      "url": "https://nmdzaza.github.io/nmd-solutions/"
+    },
+    "description": "AI-powered sales automation for car dealerships. Includes iMessage automation, buyer lead sourcing from Reddit/Craigslist/Twitter/OfferUp, conquest lead generation from private seller listings, and a built-in CRM pipeline tracker. Runs entirely inside Claude Desktop.",
+    "areaServed": {
+      "@type": "Country",
+      "name": "United States"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "NMD Solutions Service Tiers",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": { "@type": "Service", "name": "Single Associate Setup" },
+          "price": "500",
+          "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "priceType": "one-time" }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": { "@type": "Service", "name": "Full Dealership Team Setup" },
+          "price": "1500",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": { "@type": "Service", "name": "White Label License" },
+          "price": "3000",
+          "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "priceType": "monthly" }
+        }
+      ]
+    }
+  }
+  </script>
+
+</body>
+</html>
