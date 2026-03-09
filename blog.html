@@ -71,19 +71,75 @@
     footer { border-top: 1px solid var(--border); padding: 2rem clamp(1.5rem,5vw,4rem); text-align: center; font-size: 0.85rem; color: var(--muted); }
     footer a { color: var(--muted); margin: 0 0.75rem; }
     footer a:hover { color: var(--text); }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.5rem 2rem; margin-bottom: 3.5rem;
+    }
+    .toc-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+    .toc ol { padding-left: 1.25rem; }
+    .toc li { margin-bottom: 0.4rem; }
+    .toc a { font-size: 0.92rem; color: var(--accent); font-weight: 600; }
+    .toc a:hover { text-decoration: underline; }
+
+    /* ── PRINT / SHARE BUTTONS ── */
+    .nav-actions { display: flex; gap: 0.75rem; align-items: center; }
+    .print-link {
+      font-size: 0.82rem; font-weight: 700; color: var(--muted);
+      background: none; border: 1px solid var(--border); border-radius: 6px;
+      padding: 0.35rem 0.85rem; cursor: pointer; font-family: inherit;
+      text-decoration: none;
+    }
+    .print-link:hover { color: var(--white); border-color: var(--muted); }
+    .share-bar { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .share-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .share-btn {
+      font-size: 0.82rem; font-weight: 700; padding: 0.4rem 1rem; border-radius: 6px;
+      border: 1px solid var(--border); color: var(--text); text-decoration: none;
+      background: var(--card); transition: border-color 0.2s;
+    }
+    .share-btn:hover { border-color: var(--muted); text-decoration: none; }
+    .share-copy { cursor: pointer; font-family: inherit; }
+
+    /* Print styles */
+    @media print {
+      nav, .newsletter-inline, footer, .copy-btn, .share-bar, .print-link, .toc { display: none !important; }
+      body { background: #fff; color: #111; font-size: 12px; }
+      h1, h2, h3 { color: #111; }
+      .script-block { background: #f5f5f5; border-color: #ccc; color: #111; }
+      .script-block .label { color: #c0392b; }
+      .script-block .body { color: #111; }
+      .script-block .note { color: #777; }
+      .tip-box { background: #f0faf0; border-color: #aed6aa; }
+    }
   </style>
 </head>
 <body>
 
   <nav>
     <a href="index.html" class="nav-logo">NMD<span>.</span>Solutions</a>
-    <a href="index.html" class="nav-back">← Back to Home</a>
+    <div class="nav-actions">
+      <a href="index.html" class="nav-back">← Home</a>
+      <button class="print-link" onclick="window.print()">🖨 Print</button>
+    </div>
   </nav>
 
   <main>
     <p class="page-label">Resources &amp; Scripts</p>
     <h1>Free Scripts, Tips &amp; Real Examples From the Floor</h1>
     <p class="intro">Everything here is free. Real outreach scripts, lead sourcing strategies, and word-for-word messages that have actually worked on dealership floors in Phoenix. Take what's useful and run it.</p>
+
+    <!-- Table of Contents -->
+    <nav class="toc" aria-label="Page contents">
+      <p class="toc-label">Contents</p>
+      <ol>
+        <li><a href="#buyer-scripts">iMessage Scripts — Buyer Leads (Reddit &amp; Craigslist Wanted)</a></li>
+        <li><a href="#conquest-scripts">iMessage Scripts — Private Seller Conquest</a></li>
+        <li><a href="#reactivation-scripts">Dead Lead Reactivation Scripts</a></li>
+        <li><a href="#reddit-guide">Reddit Lead Sourcing Guide</a></li>
+      </ol>
+    </nav>
 
     <!-- Featured articles -->
     <div class="post-grid">
@@ -108,7 +164,7 @@
     </div>
 
     <!-- Script section 1 -->
-    <div class="script-section">
+    <div class="script-section" id="buyer-scripts">
       <p class="page-label">Buyer Lead Outreach</p>
       <h2>iMessage Scripts for Buyer Leads (Reddit &amp; Craigslist Wanted)</h2>
       <p>These are the three message angles we rotate when reaching out to buyers who posted publicly that they're looking for a car. Short, warm, no pressure.</p>
@@ -143,7 +199,7 @@
     </div>
 
     <!-- Script section 2 -->
-    <div class="script-section">
+    <div class="script-section" id="conquest-scripts">
       <p class="page-label">Conquest Outreach</p>
       <h2>iMessage Scripts for Private Sellers (Craigslist, OfferUp, Facebook)</h2>
       <p>Conquest messages work best when they don't sound like conquest. Lead with value — the seller wants out of the car. Make that easy.</p>
@@ -166,7 +222,7 @@
     </div>
 
     <!-- Script section 3 -->
-    <div class="script-section">
+    <div class="script-section" id="reactivation-scripts">
       <p class="page-label">Dead Lead Reactivation</p>
       <h2>The 90-Day Reactivation Message</h2>
       <p>For leads who went cold — test drive no-shows, old internet leads, denied finance from 3–6 months ago. One message, zero desperation.</p>
@@ -189,7 +245,7 @@
     </div>
 
     <!-- Reddit sourcing guide -->
-    <div class="script-section">
+    <div class="script-section" id="reddit-guide">
       <p class="page-label">Lead Sourcing Guide</p>
       <h2>Finding Buyer Leads on Reddit — The Exact Search Strategy</h2>
       <p>Reddit has thousands of buyer-intent posts every week. The trick is knowing which subreddits to watch and what language signals real buying intent vs. casual browsing.</p>
@@ -220,6 +276,14 @@ r/frugalmalefashion / r/beermoney — adjacent, occasional vehicle needs</span>
       <div class="tip-box">
         <p><strong>How the NMD system handles this:</strong> When you run the buyer lead pull in Claude Desktop, it searches these terms and surfaces posts from the past 48–72 hours within your market radius automatically. You just review the list and approve which ones to reach out to.</p>
       </div>
+    </div>
+
+    <!-- Social Share -->
+    <div class="share-bar">
+      <span class="share-label">Share:</span>
+      <a class="share-btn" href="https://twitter.com/intent/tweet?text=Free+car+dealership+outreach+scripts+%E2%80%94+iMessage+templates%2C+conquest+messages%2C+and+dead+lead+reactivation.+%40nmdsolutions&url=https%3A%2F%2Fnmdzaza.github.io%2Fnmd-solutions%2Fblog.html" target="_blank" rel="noopener noreferrer">Share on 𝕏</a>
+      <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnmdzaza.github.io%2Fnmd-solutions%2Fblog.html" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
+      <button class="share-btn share-copy" id="copy-link-btn" aria-label="Copy page link">Copy Link</button>
     </div>
 
     <!-- Inline newsletter -->
@@ -261,6 +325,17 @@ r/frugalmalefashion / r/beermoney — adjacent, occasional vehicle needs</span>
         });
       });
     });
+
+    // Copy page link
+    const copyLinkBtn = document.getElementById('copy-link-btn');
+    if (copyLinkBtn) {
+      copyLinkBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          copyLinkBtn.textContent = 'Copied!';
+          setTimeout(() => copyLinkBtn.textContent = 'Copy Link', 2000);
+        });
+      });
+    }
   </script>
 
 </body>

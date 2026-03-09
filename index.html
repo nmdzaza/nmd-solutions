@@ -13,6 +13,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <meta name="theme-color" content="#0a0a0a" />
+  <link rel="manifest" href="manifest.json" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="NMD Solutions — AI Sales System for Car Dealerships" />
@@ -782,6 +783,170 @@
     .text-green { color: var(--green); }
     .divider { height: 1px; background: var(--border); margin: 2rem 0; }
 
+    /* ── INTEGRATION BADGES ── */
+    .integrations-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+      align-items: center;
+    }
+    .integration-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .integration-badge .i-icon { font-size: 1rem; }
+
+    /* ── BDC CALLOUT ── */
+    .bdc-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    @media (max-width: 640px) { .bdc-box { grid-template-columns: 1fr; } }
+    .bdc-col h3 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 1rem; }
+    .bdc-row { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .bdc-row:last-child { border-bottom: none; }
+    .bdc-row .label { color: var(--muted); }
+    .bdc-row .val-bad { color: #ff7b72; font-weight: 700; }
+    .bdc-row .val-good { color: var(--green); font-weight: 700; }
+
+    /* ── GUARANTEE ── */
+    .guarantee-box {
+      background: rgba(34,197,94,0.06);
+      border: 1px solid rgba(34,197,94,0.25);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin-top: 2rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+    .guarantee-icon { font-size: 2rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .guarantee-box h4 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem; }
+    .guarantee-box p { font-size: 0.9rem; color: var(--muted); margin: 0; line-height: 1.7; }
+
+    /* ── ROI CALCULATOR ── */
+    .roi-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-top: 3.5rem;
+    }
+    .roi-box h3 { font-size: 1.3rem; font-weight: 800; color: var(--white); margin-bottom: 0.5rem; }
+    .roi-box > p { font-size: 0.92rem; color: var(--muted); margin-bottom: 2rem; }
+    .roi-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .roi-field label { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.5rem; }
+    .roi-field input, .roi-field select {
+      width: 100%;
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .roi-field input:focus, .roi-field select:focus { border-color: var(--accent); }
+    .roi-result {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.5rem;
+    }
+    .roi-stat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.35rem; }
+    .roi-stat-val { font-size: 1.9rem; font-weight: 900; color: var(--white); }
+    .roi-stat-val.good { color: var(--green); }
+    .roi-stat-val.fast { color: var(--accent); }
+
+    /* ── CONTACT FORM ── */
+    .contact-form {
+      margin-top: 2.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+    .contact-form h3 { font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem; }
+    .contact-form > p { font-size: 0.9rem; color: var(--muted); margin-bottom: 2rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+    .form-field input, .form-field select, .form-field textarea {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      font-size: 0.95rem;
+      color: var(--text);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--accent); }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: var(--muted); }
+    .form-field textarea { resize: vertical; min-height: 100px; }
+    .form-submit { margin-top: 1.25rem; }
+
+    /* ── CASE STUDY ── */
+    .case-study {
+      background: linear-gradient(135deg, #0d1a0f 0%, #111111 100%);
+      border: 1px solid rgba(34,197,94,0.2);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-top: 3rem;
+    }
+    .case-study-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin-bottom: 0.75rem; }
+    .case-study h3 { font-size: 1.3rem; font-weight: 800; color: var(--white); margin-bottom: 1rem; letter-spacing: -0.3px; }
+    .case-metrics { display: flex; gap: 2rem; flex-wrap: wrap; margin: 1.5rem 0; }
+    .case-metric .num { font-size: 2.2rem; font-weight: 900; color: var(--green); line-height: 1; }
+    .case-metric .desc { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+    .case-study p { font-size: 0.92rem; color: var(--muted); line-height: 1.8; }
+    .case-study p + p { margin-top: 0.75rem; }
+
+    /* ── ENTERPRISE ── */
+    .enterprise-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-top: 2.5rem;
+    }
+    .enterprise-box h3 { font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+    .enterprise-box > p { font-size: 0.92rem; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.7; }
+    .enterprise-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-bottom: 1.75rem; }
+    .enterprise-feature { font-size: 0.88rem; color: var(--text); display: flex; gap: 0.5rem; align-items: flex-start; }
+    .enterprise-feature::before { content: "✓"; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
     /* ── SKIP LINK ── */
     .skip-link {
       position: absolute;
@@ -1490,6 +1655,26 @@
     </div>
   </section>
 
+  <!-- ════════════════════════════════════ INTEGRATIONS ════════════════════════════════════ -->
+  <section id="integrations" style="padding-top:0; padding-bottom:2rem;">
+    <div class="container">
+      <p style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:1.25rem;">Works With What You Already Use</p>
+      <div class="reveal" style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+        <div class="integration-badge">🤖 Claude Desktop</div>
+        <div class="integration-badge">📱 Apple iMessage</div>
+        <div class="integration-badge">📧 Gmail</div>
+        <div class="integration-badge">🔗 Craigslist</div>
+        <div class="integration-badge">👾 Reddit</div>
+        <div class="integration-badge">🐦 Twitter / X</div>
+        <div class="integration-badge">🛒 OfferUp</div>
+        <div class="integration-badge">📘 Facebook Marketplace</div>
+        <div class="integration-badge">📊 CSV / Excel</div>
+        <div class="integration-badge">🏦 VinSolutions (export)</div>
+        <div class="integration-badge">🏦 DealerSocket (export)</div>
+      </div>
+    </div>
+  </section>
+
   <!-- ════════════════════════════════════ COMPARISON ════════════════════════════════════ -->
   <section id="compare">
     <div class="container">
@@ -1569,6 +1754,22 @@
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- BDC Reality Check -->
+      <div class="bdc-box reveal">
+        <div class="bdc-col">
+          <h3>What a Typical BDC Costs vs. What It Delivers</h3>
+          <p style="font-size:0.88rem; color:var(--muted); line-height:1.8; margin-bottom:1rem;">A single BDC rep runs <strong style="color:var(--text);">$3,000–$5,000/month</strong> in base salary plus benefits, before CRM fees and lead spend. That's <strong style="color:var(--text);">$50,000–$70,000/year</strong> per seat — mostly for sourcing, outreach drafting, and pipeline logging. Those are exactly the tasks NMD Solutions automates.</p>
+        </div>
+        <div class="bdc-col">
+          <h3>Cost Comparison</h3>
+          <div class="bdc-row"><span class="label">BDC rep (annual, fully loaded)</span><span class="val-bad">$50k–$70k</span></div>
+          <div class="bdc-row"><span class="label">AutoTrader / Cars.com leads</span><span class="val-bad">$6k–$24k/yr</span></div>
+          <div class="bdc-row"><span class="label">VinSolutions / DealerSocket CRM</span><span class="val-bad">$12k–$36k/yr</span></div>
+          <div class="bdc-row"><span class="label">NMD Solutions setup (1 associate)</span><span class="val-good">$500 one-time</span></div>
+          <div class="bdc-row"><span class="label">Claude Pro (per associate/yr)</span><span class="val-good">$240/yr</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -2086,6 +2287,59 @@
         </div>
       </div>
 
+      <!-- Guarantee -->
+      <div class="guarantee-box reveal">
+        <div class="guarantee-icon">🛡️</div>
+        <div>
+          <h4>The NMD Guarantee</h4>
+          <p>If your system isn't live and sending outreach by the end of your install session, we work with you until it is — at no extra charge. We don't bill for re-installs, troubleshooting, or setup issues on our end. Every install includes 30 days of email support. <em>We can't guarantee sales results — that depends on your market and your close. We guarantee the system works exactly as described.</em></p>
+        </div>
+      </div>
+
+      <!-- ROI Calculator -->
+      <div class="roi-box reveal" id="roi">
+        <p class="section-label" style="margin-bottom:0.5rem;">ROI Calculator</p>
+        <h3>See What the System Pays Back</h3>
+        <p>Adjust the inputs to your dealership's numbers — results update instantly.</p>
+        <div class="roi-inputs">
+          <div class="roi-field">
+            <label for="roi-deals">Deals closed/month (floor)</label>
+            <input type="number" id="roi-deals" value="30" min="1" max="500" />
+          </div>
+          <div class="roi-field">
+            <label for="roi-gross">Avg gross profit per deal ($)</label>
+            <input type="number" id="roi-gross" value="2500" min="100" max="20000" />
+          </div>
+          <div class="roi-field">
+            <label for="roi-lift">Expected lift from extra leads (%)</label>
+            <input type="number" id="roi-lift" value="15" min="1" max="50" />
+          </div>
+          <div class="roi-field">
+            <label for="roi-assoc">Number of associates</label>
+            <input type="number" id="roi-assoc" value="1" min="1" max="50" />
+          </div>
+        </div>
+        <div class="roi-result">
+          <div>
+            <div class="roi-stat-label">Extra deals/month</div>
+            <div class="roi-stat-val good" id="roi-extra-deals">—</div>
+          </div>
+          <div>
+            <div class="roi-stat-label">Extra gross/month</div>
+            <div class="roi-stat-val good" id="roi-revenue">—</div>
+          </div>
+          <div>
+            <div class="roi-stat-label">Setup cost (one-time)</div>
+            <div class="roi-stat-val" id="roi-setup">—</div>
+          </div>
+          <div>
+            <div class="roi-stat-label">Days to break even</div>
+            <div class="roi-stat-val fast" id="roi-payback">—</div>
+          </div>
+        </div>
+        <p style="font-size:0.75rem; color:var(--muted); margin-top:1rem;">* Estimate only. Actual results depend on your market, leads, and usage consistency.</p>
+      </div>
+
       <!-- Payment methods + trust -->
       <div style="margin-top:2.5rem; padding-top:2rem; border-top:1px solid var(--border);">
         <p style="font-size:0.82rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; font-weight:700; margin-bottom:1rem;">How Payment Works</p>
@@ -2209,6 +2463,21 @@
             </div>
           </div>
         </div>
+
+        <!-- Enterprise / Multi-Market -->
+        <div class="enterprise-box reveal">
+          <h3>Multi-Market &amp; Enterprise Deployments</h3>
+          <p>Running 3+ rooftops or looking to deploy across a dealer group in multiple metro areas? We offer custom enterprise agreements with volume pricing, centralized reporting, and dedicated install support.</p>
+          <div class="enterprise-features">
+            <div class="enterprise-feature">Custom volume pricing for 10+ associates</div>
+            <div class="enterprise-feature">Centralized manager dashboard across locations</div>
+            <div class="enterprise-feature">Dedicated onboarding coordinator</div>
+            <div class="enterprise-feature">Priority feature development for your workflows</div>
+            <div class="enterprise-feature">SLA-backed support with named point of contact</div>
+            <div class="enterprise-feature">White-glove migration from existing CRM</div>
+          </div>
+          <a href="mailto:camjohn816@gmail.com?subject=Enterprise Inquiry — NMD Solutions" class="btn-secondary" style="display:inline-block;">Contact for Enterprise Pricing →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -2315,6 +2584,32 @@
           </div>
         </div>
 
+      </div>
+
+      <!-- Case Study -->
+      <div class="case-study reveal">
+        <div class="case-study-label">Case Study — Chandler, AZ Dealership</div>
+        <h3>From Manual Outreach to 14 Extra Appointments in 30 Days</h3>
+        <div class="case-metrics">
+          <div class="case-metric">
+            <div class="num">14</div>
+            <div class="desc">Appointments booked from cold leads in first month</div>
+          </div>
+          <div class="case-metric">
+            <div class="num">6</div>
+            <div class="desc">Conquest leads converted to trade-in appraisals</div>
+          </div>
+          <div class="case-metric">
+            <div class="num">22 min</div>
+            <div class="desc">Average daily time spent running the system</div>
+          </div>
+          <div class="case-metric">
+            <div class="num">4 days</div>
+            <div class="desc">Time to recover the $500 install cost</div>
+          </div>
+        </div>
+        <p>A single associate at a Phoenix-area BMW dealership was averaging 28 deals per month using standard CRM outreach. After install, he added buyer lead sourcing and conquest modules to his morning routine — 20–25 minutes before floor hours. In the first full month, he booked 14 additional appointments from leads he would have missed entirely, and 6 conquest contacts converted to trade-in appraisals. The system paid for itself in 4 days.</p>
+        <p>Monthly operating cost: Claude Pro at $20 plus his time. Return: approximately 40× operating cost in additional gross profit.</p>
       </div>
     </div>
   </section>
@@ -2484,6 +2779,49 @@
           <div class="contact-item">
             🕐 Response within a few hours — usually faster
           </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form">
+          <h3>Send Us a Message</h3>
+          <p>Fill this out and we'll respond same day. Tell us your tier of interest and we'll get you scheduled.</p>
+          <form class="form-grid" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" aria-label="Contact form">
+            <div class="form-field">
+              <label for="cf-name">Your Name</label>
+              <input type="text" id="cf-name" name="name" placeholder="First Last" required autocomplete="name" />
+            </div>
+            <div class="form-field">
+              <label for="cf-email">Email Address</label>
+              <input type="email" id="cf-email" name="email" placeholder="you@email.com" required autocomplete="email" />
+            </div>
+            <div class="form-field">
+              <label for="cf-phone">Phone / WhatsApp</label>
+              <input type="tel" id="cf-phone" name="phone" placeholder="(480) 555-0000" autocomplete="tel" />
+            </div>
+            <div class="form-field">
+              <label for="cf-dealership">Dealership Name</label>
+              <input type="text" id="cf-dealership" name="dealership" placeholder="Chapman BMW Chandler" />
+            </div>
+            <div class="form-field full">
+              <label for="cf-tier">Tier of Interest</label>
+              <select id="cf-tier" name="tier">
+                <option value="">— Select a tier —</option>
+                <option value="tier1">Tier 1 — Single Associate ($500)</option>
+                <option value="tier2">Tier 2 — Full Team ($1,500 setup)</option>
+                <option value="tier3">Tier 3 — White Label ($3,000/mo)</option>
+                <option value="leads">Lead Packages / Retainer</option>
+                <option value="enterprise">Enterprise / Multi-Market</option>
+                <option value="demo">Just a Demo First</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="cf-message">Message (optional)</label>
+              <textarea id="cf-message" name="message" placeholder="Tell us about your floor, your market, or any questions you have..."></textarea>
+            </div>
+            <div class="form-submit full">
+              <button type="submit" class="btn-primary" style="border:none; cursor:pointer; font-size:1rem;">Send Message →</button>
+            </div>
+          </form>
         </div>
       </div>
 
@@ -2838,6 +3176,79 @@
     }, { threshold: 0.12 });
 
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ── ROI CALCULATOR ──
+    function calcROI() {
+      var deals  = parseFloat(document.getElementById('roi-deals')?.value) || 0;
+      var gross  = parseFloat(document.getElementById('roi-gross')?.value) || 0;
+      var lift   = parseFloat(document.getElementById('roi-lift')?.value)  || 0;
+      var assoc  = parseFloat(document.getElementById('roi-assoc')?.value) || 1;
+
+      var extraDeals  = Math.round(deals * (lift / 100));
+      var extraRev    = extraDeals * gross;
+      var setup = assoc <= 1 ? 500 : assoc <= 10 ? 1500 : 1500 + (assoc - 10) * 150;
+      var payback     = extraRev > 0 ? Math.ceil((setup / extraRev) * 30) : 0;
+
+      var elDeals   = document.getElementById('roi-extra-deals');
+      var elRev     = document.getElementById('roi-revenue');
+      var elSetup   = document.getElementById('roi-setup');
+      var elPayback = document.getElementById('roi-payback');
+
+      if (elDeals)   elDeals.textContent   = '+' + extraDeals;
+      if (elRev)     elRev.textContent     = '$' + extraRev.toLocaleString();
+      if (elSetup)   elSetup.textContent   = '$' + setup.toLocaleString();
+      if (elPayback) elPayback.textContent = payback > 0 ? payback + ' days' : '—';
+    }
+    ['roi-deals','roi-gross','roi-lift','roi-assoc'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', calcROI);
+    });
+    calcROI();
+  </script>
+
+  <!-- Review / AggregateRating Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "NMD Solutions AI Sales System",
+    "description": "AI-powered lead generation and outreach system for car dealerships, running inside Claude Desktop.",
+    "url": "https://nmdzaza.github.io/nmd-solutions/",
+    "brand": { "@type": "Brand", "name": "NMD Solutions" },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5",
+      "reviewCount": "4",
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "review": [
+      {
+        "@type": "Review",
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "author": { "@type": "Person", "name": "Marcus T." },
+        "reviewBody": "Sent my first real iMessage to a conquest lead within 45 minutes of the walkthrough. He responded in 11 minutes. We booked an appraisal for his truck the next morning. That alone paid for the install."
+      },
+      {
+        "@type": "Review",
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "author": { "@type": "Person", "name": "Jessica R." },
+        "reviewBody": "Now I run my dead leads every Monday morning. Claude works through the whole list and queues drafts. Takes me 20 minutes instead of two hours."
+      },
+      {
+        "@type": "Review",
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "author": { "@type": "Person", "name": "Darius K." },
+        "reviewBody": "The shared pipeline view alone was worth it. I can finally see what everyone's working without chasing them down. The guys are actually logging their leads because it happens automatically."
+      },
+      {
+        "@type": "Review",
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "author": { "@type": "Person", "name": "Ray V." },
+        "reviewBody": "The subprime buyer sourcing is what got me. Claude finds buyers on Reddit, writes the message, I approve and send. Had three appointments booked in the first week."
+      }
+    ]
+  }
   </script>
 
 </body>

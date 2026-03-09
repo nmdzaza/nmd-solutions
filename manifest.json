@@ -1,0 +1,17 @@
+{
+  "name": "NMD Solutions — AI Sales System for Car Dealerships",
+  "short_name": "NMD Solutions",
+  "description": "AI-powered lead generation and outreach system for car dealerships.",
+  "start_url": "/nmd-solutions/",
+  "display": "browser",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
