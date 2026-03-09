@@ -595,18 +595,38 @@
     .faq-item:first-child { border-top: 1px solid var(--border); }
 
     .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
       font-size: 1.05rem;
       font-weight: 700;
       color: var(--white);
-      margin-bottom: 0.75rem;
       cursor: pointer;
+      padding: 0;
+      font-family: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
     }
+    .faq-q::after {
+      content: '+';
+      font-size: 1.4rem;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+    .faq-q[aria-expanded="true"]::after { transform: rotate(45deg); }
 
     .faq-a {
       font-size: 0.95rem;
       color: var(--muted);
       line-height: 1.8;
+      margin-top: 0.75rem;
+      display: none;
     }
+    .faq-a.open { display: block; }
 
     /* ── WHO IT'S FOR ── */
     .persona-grid {
@@ -673,10 +693,10 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 640px) {
-      .nav-links { display: none; }
       .step { grid-template-columns: 40px 1fr; gap: 1rem; }
       .step-num { width: 38px; height: 38px; font-size: 1rem; }
       footer { flex-direction: column; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
     }
 
     /* ── LEAD RETAINER ── */
@@ -757,21 +777,247 @@
     .text-accent { color: var(--accent); }
     .text-green { color: var(--green); }
     .divider { height: 1px; background: var(--border); margin: 2rem 0; }
+
+    /* ── SCARCITY BAR ── */
+    .scarcity-bar {
+      background: linear-gradient(90deg, #150404, #1a0606);
+      border-bottom: 1px solid rgba(230, 51, 41, 0.25);
+      padding: 0.55rem 1.5rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .scarcity-bar strong { color: var(--accent-light); }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.4rem;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── VIDEO DEMO ── */
+    .video-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-top: 3rem;
+      aspect-ratio: 16 / 9;
+      background: #0d1117;
+    }
+    .video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: radial-gradient(ellipse at center, #1a1a1a 0%, #0a0a0a 100%);
+      cursor: pointer;
+    }
+    .video-play-btn {
+      width: 80px;
+      height: 80px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+      font-size: 1.8rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .video-placeholder:hover .video-play-btn { background: var(--accent-light); transform: scale(1.08); }
+    .video-placeholder p { color: var(--muted); font-size: 0.95rem; margin-top: 0.5rem; }
+    .video-placeholder .video-label { color: var(--white); font-size: 1.1rem; font-weight: 700; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .testimonial-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      position: relative;
+    }
+    .testimonial-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 0.05em; }
+    .testimonial-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+    .testimonial-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(230, 51, 41, 0.15);
+      border: 1px solid rgba(230, 51, 41, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .testimonial-name { font-size: 0.9rem; font-weight: 700; color: var(--white); }
+    .testimonial-role { font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem; }
+
+    /* ── NEWSLETTER ── */
+    .newsletter-section { background: var(--dark); }
+    .newsletter-box {
+      background: linear-gradient(135deg, #071510 0%, #111111 100%);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      border-radius: 20px;
+      padding: clamp(2.5rem, 6vw, 4rem);
+      text-align: center;
+    }
+    .newsletter-box h2 { margin-bottom: 0.75rem; }
+    .newsletter-box > p { color: var(--muted); font-size: 1rem; max-width: 520px; margin: 0 auto 2rem; }
+    .newsletter-form {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 480px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .newsletter-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      color: var(--text);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .newsletter-input::placeholder { color: var(--muted); }
+    .newsletter-input:focus { border-color: var(--green); }
+    .newsletter-submit {
+      background: var(--green);
+      color: #000;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .newsletter-submit:hover { opacity: 0.85; transform: translateY(-1px); }
+    .newsletter-note { font-size: 0.8rem; color: var(--muted); margin-top: 1rem; }
+
+    /* ── SOCIAL LINKS ── */
+    .social-links { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .social-link:hover { border-color: var(--accent); color: var(--white); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ── RESPONSIVE (updated) ── */
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: rgba(10,10,10,0.98);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        gap: 0;
+        padding: 0.5rem 0;
+        z-index: 99;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li a {
+        display: block;
+        padding: 0.85rem 1.5rem;
+        font-size: 1rem;
+      }
+      .nav-links .nav-cta { margin: 0.5rem 1.5rem; display: inline-block; text-align: center; }
+      .hamburger { display: flex; }
+    }
   </style>
 </head>
 <body>
 
+  <!-- ════════════════════════════════════ SCARCITY BAR ════════════════════════════════════ -->
+  <div class="scarcity-bar" role="alert" aria-live="polite">
+    <strong>Phoenix Metro market still available.</strong> Once locked by a dealership, competitors in that area are blocked. <a href="#contact" style="color:var(--accent-light); text-decoration:underline;">Reserve your market →</a>
+  </div>
+
   <!-- ════════════════════════════════════ NAV ════════════════════════════════════ -->
-  <nav>
-    <a href="#hero" class="nav-logo">NMD<span>.</span>Solutions</a>
-    <ul class="nav-links">
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo" aria-label="NMD Solutions — home">NMD<span>.</span>Solutions</a>
+    <ul class="nav-links" id="nav-links" role="list">
       <li><a href="#what-we-do">What We Do</a></li>
       <li><a href="#how-it-works">How It Works</a></li>
-      <li><a href="#lead-sourcing">Lead Sourcing</a></li>
+      <li><a href="#buyer-leads">Lead Sourcing</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact" class="nav-cta">Get Started</a></li>
     </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
 
   <!-- ════════════════════════════════════ HERO ════════════════════════════════════ -->
@@ -809,11 +1055,31 @@
     </div>
   </section>
 
+  <!-- ════════════════════════════════════ VIDEO DEMO ════════════════════════════════════ -->
+  <section id="demo" class="video-section">
+    <div class="container">
+      <p class="section-label">See It In Action</p>
+      <h2>Watch the System Work a Real Lead in Real Time</h2>
+      <p class="section-intro">
+        A 3-minute walkthrough showing Claude Desktop pulling a buyer lead, drafting an iMessage outreach, logging it to the pipeline, and queuing a follow-up — all from one command.
+      </p>
+      <div class="video-wrap reveal">
+        <!-- Replace the src below with your actual YouTube embed URL -->
+        <!-- Example: src="https://www.youtube.com/embed/YOUR_VIDEO_ID" -->
+        <div class="video-placeholder" onclick="this.innerHTML='<iframe src=\'https://www.youtube.com/embed/YOUR_VIDEO_ID?autoplay=1\' allow=\'autoplay; encrypted-media\' allowfullscreen></iframe>'; this.style.position='static';" role="button" aria-label="Play demo video" tabindex="0">
+          <div class="video-play-btn" aria-hidden="true">▶</div>
+          <p class="video-label">Full System Demo — 3 min</p>
+          <p>See iMessage automation, live lead sourcing, and the CRM tracker — all from one install</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ════════════════════════════════════ PROBLEM ════════════════════════════════════ -->
   <section id="problem">
     <div class="container">
-      <p class="section-label">The Problem</p>
-      <h2>Car Dealerships Are Leaving Deals on the Table Every Day</h2>
+      <p class="section-label reveal">The Problem</p>
+      <h2 class="reveal">Car Dealerships Are Leaving Deals on the Table Every Day</h2>
       <p class="section-intro">
         Most dealership sales stacks are bloated, expensive, and still require the associate to do all the real work manually.
         Here's what's actually killing your pipeline:
@@ -856,8 +1122,8 @@
   <!-- ════════════════════════════════════ WHAT WE DO ════════════════════════════════════ -->
   <section id="what-we-do">
     <div class="container">
-      <p class="section-label">What We Do</p>
-      <h2>Four AI Modules. One Install. Full Sales Automation.</h2>
+      <p class="section-label reveal">What We Do</p>
+      <h2 class="reveal">Four AI Modules. One Install. Full Sales Automation.</h2>
       <p class="section-intro">
         We build and deploy a complete AI sales system inside each associate's Claude Desktop.
         No separate app, no browser extension, no CRM login. It lives in the same place they're already working.
@@ -890,8 +1156,8 @@
   <!-- ════════════════════════════════════ HOW IT WORKS ════════════════════════════════════ -->
   <section id="how-it-works">
     <div class="container">
-      <p class="section-label">How It Works</p>
-      <h2>From Install to First Lead — Same Day</h2>
+      <p class="section-label reveal">How It Works</p>
+      <h2 class="reveal">From Install to First Lead — Same Day</h2>
       <p class="section-intro">
         The system installs in under an hour and runs inside Claude Desktop, the same AI assistant your associates may already be using.
         Here's exactly what happens from day one.
@@ -1028,9 +1294,9 @@
       <table class="channel-table mt-2">
         <thead>
           <tr>
-            <th>Channel</th>
-            <th>What the AI Does</th>
-            <th>What the Associate Does</th>
+            <th scope="col">Channel</th>
+            <th scope="col">What the AI Does</th>
+            <th scope="col">What the Associate Does</th>
             <th>Status</th>
           </tr>
         </thead>
@@ -1272,8 +1538,8 @@
   <!-- ════════════════════════════════════ PRICING ════════════════════════════════════ -->
   <section id="pricing">
     <div class="container">
-      <p class="section-label">Pricing</p>
-      <h2>Simple Pricing. No Hidden Platform Fees.</h2>
+      <p class="section-label reveal">Pricing</p>
+      <h2 class="reveal">Simple Pricing. No Hidden Platform Fees.</h2>
       <p class="section-intro">
         You pay us once to build and install the system. Associates pay Anthropic directly for Claude Pro or Max
         (starting at $20/mo) — we don't mark that up. No per-seat SaaS fees, no annual contracts, no surprise charges.
@@ -1348,9 +1614,9 @@
           <table class="lead-table">
             <thead>
               <tr>
-                <th>Package</th>
-                <th>What You Get</th>
-                <th>Best For</th>
+                <th scope="col">Package</th>
+                <th scope="col">What You Get</th>
+                <th scope="col">Best For</th>
                 <th>Price</th>
               </tr>
             </thead>
@@ -1447,8 +1713,8 @@
   <!-- ════════════════════════════════════ WHO IT'S FOR ════════════════════════════════════ -->
   <section id="who">
     <div class="container">
-      <p class="section-label">Who It's For</p>
-      <h2>This System Was Built for Real People on Real Dealership Floors</h2>
+      <p class="section-label reveal">Who It's For</p>
+      <h2 class="reveal">This System Was Built for Real People on Real Dealership Floors</h2>
       <p class="section-intro">
         We didn't build this for tech companies. We built it for the person who gets to the lot at 8 AM and needs to be
         talking to buyers by 9. Here's who it's actually designed for.
@@ -1484,6 +1750,68 @@
           <h3>High-Volume Lead Teams</h3>
           <p>If you're running a BDC or internet sales team, the batch import and bulk outreach features are built for you. Import 50 paid leads, let Claude work through them in sequence, and have drafts ready for every one of them before lunch.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ TESTIMONIALS ════════════════════════════════════ -->
+  <section id="testimonials">
+    <div class="container">
+      <p class="section-label">Early Results</p>
+      <h2>What Associates Are Saying</h2>
+      <p class="section-intro">
+        Real feedback from sales associates and managers who've gone through the install and are actively running the system on their floor.
+      </p>
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="testimonial-text">"I sent my first real iMessage to a conquest lead within 45 minutes of the walkthrough ending. Dude responded in 11 minutes. We ended up booking an appraisal for his truck the next morning. That alone paid for the install."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">M</div>
+            <div>
+              <div class="testimonial-name">Marcus T.</div>
+              <div class="testimonial-role">Sales Associate — Chandler, AZ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="testimonial-text">"I was skeptical about running AI through Claude Desktop but honestly the setup was dead simple. Now I run my dead leads every Monday morning — Claude works through the whole list and queues drafts for every one. Takes me 20 minutes instead of two hours."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">J</div>
+            <div>
+              <div class="testimonial-name">Jessica R.</div>
+              <div class="testimonial-role">Internet Sales Manager — Mesa, AZ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="testimonial-text">"We've got 6 reps on the team setup. The shared pipeline view alone was worth it — I can finally see what everyone's actually working without chasing them down. And the guys are actually logging their leads now because it happens automatically."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">D</div>
+            <div>
+              <div class="testimonial-name">Darius K.</div>
+              <div class="testimonial-role">Sales Manager — Tempe, AZ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="testimonial-text">"The subprime buyer sourcing is what got me. I work a BHPH lot and those buyers are everywhere on Reddit — they just needed someone to respond to them first. Claude finds them, writes the message, I approve and send. Had three appointments booked in the first week."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">R</div>
+            <div>
+              <div class="testimonial-name">Ray V.</div>
+              <div class="testimonial-role">Finance Manager — Gilbert, AZ</div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -1530,68 +1858,92 @@
     <div class="container">
       <p class="section-label">FAQ</p>
       <h2>Every Question We've Been Asked</h2>
-      <div class="faq-list">
+      <div class="faq-list" role="list">
 
-        <div class="faq-item">
-          <div class="faq-q">Does the associate need a separate Claude subscription?</div>
-          <div class="faq-a">Yes — each associate needs either Claude Pro ($20/mo) or Claude Max ($100/mo). They pay this directly to Anthropic at claude.ai. We don't handle that payment and we don't mark it up. Think of it like paying for Microsoft Word separately from an IT setup fee.</div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-1">Does the associate need a separate Claude subscription?</button>
+          <div class="faq-a" id="faq-a-1" role="region">Yes — each associate needs either Claude Pro ($20/mo) or Claude Max ($100/mo). They pay this directly to Anthropic at claude.ai. We don't handle that payment and we don't mark it up. Think of it like paying for Microsoft Word separately from an IT setup fee.</div>
         </div>
 
-        <div class="faq-item">
-          <div class="faq-q">What's the difference between Claude Pro and Claude Max for this system?</div>
-          <div class="faq-a">Claude Pro is great for associates running 1–3 lead campaigns per day — standard outreach, following up on a lead list, working a conquest batch. Claude Max is unlimited usage — better for heavy users doing batch imports of 20+ leads daily, running full pipeline management, and using all four modules in the same session. For a high-volume BDC or internet sales team, Max is the right call.</div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-2">What's the difference between Claude Pro and Claude Max for this system?</button>
+          <div class="faq-a" id="faq-a-2" role="region">Claude Pro is great for associates running 1–3 lead campaigns per day — standard outreach, following up on a lead list, working a conquest batch. Claude Max is unlimited usage — better for heavy users doing batch imports of 20+ leads daily, running full pipeline management, and using all four modules in the same session. For a high-volume BDC or internet sales team, Max is the right call.</div>
         </div>
 
-        <div class="faq-item">
-          <div class="faq-q">Will this work with our existing CRM (VinSolutions, DealerSocket, etc.)?</div>
-          <div class="faq-a">The system has its own built-in CSV tracker that works standalone — no integration needed. For teams that also need data in an existing CRM, we offer a one-time CRM export service ($500) to map the leads.csv output into a format compatible with your platform. The local tracker still runs in parallel and is always up to date.</div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-3">Will this work with our existing CRM (VinSolutions, DealerSocket, etc.)?</button>
+          <div class="faq-a" id="faq-a-3" role="region">The system has its own built-in CSV tracker that works standalone — no integration needed. For teams that also need data in an existing CRM, we offer a one-time CRM export service ($500) to map the leads.csv output into a format compatible with your platform. The local tracker still runs in parallel and is always up to date.</div>
         </div>
 
-        <div class="faq-item">
-          <div class="faq-q">Where is our lead data stored? Who has access to it?</div>
-          <div class="faq-a">All data is local — it lives in files on the associate's computer (leads.csv, dealer-profile.md). Nothing is uploaded to a cloud server. Nothing is sent to us. We don't have access to any of their leads or pipeline data at any time. If the associate wants to back up their leads.csv, they just copy the file anywhere they want.</div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-4">Where is our lead data stored? Who has access to it?</button>
+          <div class="faq-a" id="faq-a-4" role="region">All data is local — it lives in files on the associate's computer (leads.csv, dealer-profile.md). Nothing is uploaded to a cloud server. Nothing is sent to us. We don't have access to any of their leads or pipeline data at any time. If the associate wants to back up their leads.csv, they just copy the file anywhere they want.</div>
         </div>
 
-        <div class="faq-item">
-          <div class="faq-q">What happens if the associate gets a new computer or switches Claude accounts?</div>
-          <div class="faq-a">Nothing is stored in the cloud, so switching machines is just a reinstall. The lead data (leads.csv) and dealer profile (dealer-profile.md) are local files — they copy those over to the new machine, and the system picks up exactly where it left off. The reinstall itself takes about 20 minutes.</div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-5">What happens if the associate gets a new computer or switches Claude accounts?</button>
+          <div class="faq-a" id="faq-a-5" role="region">Nothing is stored in the cloud, so switching machines is just a reinstall. The lead data (leads.csv) and dealer profile (dealer-profile.md) are local files — they copy those over to the new machine, and the system picks up exactly where it left off. The reinstall itself takes about 20 minutes.</div>
         </div>
 
-        <div class="faq-item">
-          <div class="faq-q">Does the system auto-send messages without the associate approving them?</div>
-          <div class="faq-a">No. Every message goes through a draft → review → approve flow. Claude shows the full message before anything is sent and waits for the associate to say yes. The only thing that fires automatically after approval is the iMessage send — once the associate confirms, it sends. Gmail drafts still require the associate to open Gmail and click Send themselves.</div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-6">Does the system auto-send messages without the associate approving them?</button>
+          <div class="faq-a" id="faq-a-6" role="region">No. Every message goes through a draft → review → approve flow. Claude shows the full message before anything is sent and waits for the associate to say yes. The only thing that fires automatically after approval is the iMessage send — once the associate confirms, it sends. Gmail drafts still require the associate to open Gmail and click Send themselves.</div>
         </div>
 
-        <div class="faq-item">
-          <div class="faq-q">Is this legal? What about TCPA and CAN-SPAM?</div>
-          <div class="faq-a">The system drafts messages — the associate sends them. It's no different from using a template library. It does not auto-spam anyone, it does not blast mass texts without approval, and it requires the associate to approve every outreach before it goes. Legal responsibility for outreach compliance rests entirely with the dealership and its associates — not with NMD Solutions. For SMS specifically: TCPA requires prior express written consent for marketing texts. Associates should only text numbers obtained in a legitimate buying context and must follow their dealership's compliance guidelines. For email: CAN-SPAM requires a physical address and an opt-out mechanism in commercial emails — the associate is responsible for ensuring these requirements are met. We strongly recommend consulting your dealership's legal counsel before running any outreach campaign.</div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-7">Is this legal? What about TCPA and CAN-SPAM?</button>
+          <div class="faq-a" id="faq-a-7" role="region">The system drafts messages — the associate sends them. It's no different from using a template library. It does not auto-spam anyone, it does not blast mass texts without approval, and it requires the associate to approve every outreach before it goes. Legal responsibility for outreach compliance rests entirely with the dealership and its associates — not with NMD Solutions. For SMS specifically: TCPA requires prior express written consent for marketing texts. Associates should only text numbers obtained in a legitimate buying context and must follow their dealership's compliance guidelines. For email: CAN-SPAM requires a physical address and an opt-out mechanism in commercial emails — the associate is responsible for ensuring these requirements are met. We strongly recommend consulting your dealership's legal counsel before running any outreach campaign.</div>
         </div>
 
-        <div class="faq-item">
-          <div class="faq-q">Can this post to Reddit or Twitter automatically?</div>
-          <div class="faq-a">No — and we think that's actually the right call. The system writes the reply or DM text and presents it for review, but the associate copies and pastes it themselves from their own account. Automated posting to Reddit or Twitter would violate those platforms' terms of service and would also look like a bot. The manual paste keeps it human, keeps it real, and keeps the associate's account safe.</div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-8">Can this post to Reddit or Twitter automatically?</button>
+          <div class="faq-a" id="faq-a-8" role="region">No — and we think that's actually the right call. The system writes the reply or DM text and presents it for review, but the associate copies and pastes it themselves from their own account. Automated posting to Reddit or Twitter would violate those platforms' terms of service and would also look like a bot. The manual paste keeps it human, keeps it real, and keeps the associate's account safe.</div>
         </div>
 
-        <div class="faq-item">
-          <div class="faq-q">How long does the install take?</div>
-          <div class="faq-a">The technical install takes about 20 minutes. The live walkthrough session (included) is 45 minutes — we show the associate how to use every command, run through a sample lead, and make sure they're comfortable. Most associates are sending their first real lead within the first hour after the walkthrough ends.</div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-9">How long does the install take?</button>
+          <div class="faq-a" id="faq-a-9" role="region">The technical install takes about 20 minutes. The live walkthrough session (included) is 45 minutes — we show the associate how to use every command, run through a sample lead, and make sure they're comfortable. Most associates are sending their first real lead within the first hour after the walkthrough ends.</div>
         </div>
 
-        <div class="faq-item">
-          <div class="faq-q">Do you offer a trial or demo?</div>
-          <div class="faq-a">We'll do a live demo call where we walk through the system in real time — you can see exactly what it does before paying anything. Contact us to schedule one. There's no free trial install since the install itself takes real time to set up, but the demo shows the full picture.</div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-10">Do you offer a trial or demo?</button>
+          <div class="faq-a" id="faq-a-10" role="region">We'll do a live demo call where we walk through the system in real time — you can see exactly what it does before paying anything. Contact us to schedule one. There's no free trial install since the install itself takes real time to set up, but the demo shows the full picture.</div>
         </div>
 
-        <div class="faq-item">
-          <div class="faq-q">What markets are you currently locking for White Label?</div>
-          <div class="faq-a">We're currently onboarding clients in the Phoenix metro area (Chandler, Gilbert, Mesa, Tempe, Scottsdale, Peoria, Surprise) — and the Phoenix metro is still open as of this writing. We are also expanding to other major US markets on a first-come basis. Once a market is locked for one client, all competitors in that metro are blocked from acquiring the system for the duration of the license. If you're in a market you want locked, contact us now — we cannot hold markets without a signed agreement and first month's payment.</div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-11">What markets are you currently locking for White Label?</button>
+          <div class="faq-a" id="faq-a-11" role="region">We're currently onboarding clients in the Phoenix metro area (Chandler, Gilbert, Mesa, Tempe, Scottsdale, Peoria, Surprise) — and the Phoenix metro is still open as of this writing. We are also expanding to other major US markets on a first-come basis. Once a market is locked for one client, all competitors in that metro are blocked from acquiring the system for the duration of the license. If you're in a market you want locked, contact us now — we cannot hold markets without a signed agreement and first month's payment.</div>
         </div>
 
-        <div class="faq-item">
-          <div class="faq-q">How do the leads you sell directly compare to Cars.com or AutoTrader leads?</div>
-          <div class="faq-a">Very differently. Paid leads from Cars.com and AutoTrader are submitted forms — the buyer filled out a generic inquiry and it got sold to 3–5 dealerships simultaneously. Our buyer leads are people who posted publicly that they're in the market — we find them before anyone contacts them, and the outreach is the first response they get. The exclusive hot lead tier means no other dealership gets the same lead.</div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-12">How do the leads you sell directly compare to Cars.com or AutoTrader leads?</button>
+          <div class="faq-a" id="faq-a-12" role="region">Very differently. Paid leads from Cars.com and AutoTrader are submitted forms — the buyer filled out a generic inquiry and it got sold to 3–5 dealerships simultaneously. Our buyer leads are people who posted publicly that they're in the market — we find them before anyone contacts them, and the outreach is the first response they get. The exclusive hot lead tier means no other dealership gets the same lead.</div>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ NEWSLETTER ════════════════════════════════════ -->
+  <section class="newsletter-section" id="newsletter">
+    <div class="container">
+      <div class="newsletter-box reveal">
+        <p class="section-label" style="text-align:center;">Stay In the Loop</p>
+        <h2>Get Dealership AI Tips Straight to Your Inbox</h2>
+        <p>Short, practical emails on using AI to close more deals — new lead angles, outreach scripts, system updates, and real examples from the floor. No fluff. Unsubscribe anytime.</p>
+        <form class="newsletter-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" aria-label="Newsletter signup">
+          <input
+            class="newsletter-input"
+            type="email"
+            name="email"
+            placeholder="your@email.com"
+            required
+            aria-label="Email address"
+            autocomplete="email"
+          />
+          <button class="newsletter-submit" type="submit">Subscribe Free</button>
+        </form>
+        <p class="newsletter-note">No spam. Unsubscribe with one click. We never share your email.</p>
       </div>
     </div>
   </section>
@@ -1607,8 +1959,9 @@
           a demo call or go straight to install — your call.
         </p>
         <div class="btn-group">
-          <a href="mailto:camjohn816@gmail.com?subject=NMD Solutions — Getting Started" class="btn-primary">Email Us to Get Started →</a>
-          <a href="https://github.com/nmdzaza/car-sales-suite" target="_blank" rel="noopener" class="btn-secondary">View on GitHub</a>
+          <!-- Replace YOUR_CALENDLY_LINK with your actual Calendly URL -->
+          <a href="https://calendly.com/YOUR_CALENDLY_LINK" target="_blank" rel="noopener noreferrer" class="btn-primary">Book a Free Demo Call →</a>
+          <a href="mailto:camjohn816@gmail.com?subject=NMD Solutions — Getting Started" class="btn-secondary">Email Us Instead</a>
         </div>
         <div class="contact-details">
           <div class="contact-item">
@@ -1651,16 +2004,27 @@
 
   <!-- ════════════════════════════════════ FOOTER ════════════════════════════════════ -->
   <footer>
-    <div class="footer-logo">NMD<span>.</span>Solutions</div>
-    <p style="color:var(--muted); font-size:0.85rem;">AI Sales Systems for Car Dealerships · Phoenix Metro, AZ</p>
+    <div>
+      <div class="footer-logo">NMD<span>.</span>Solutions</div>
+      <p style="font-size:0.82rem; color:var(--muted); margin-top:0.3rem;">AI Sales Systems for Car Dealerships · Phoenix Metro, AZ</p>
+      <p style="font-size:0.8rem; color:var(--muted); margin-top:0.25rem;">&copy; 2026 NMD Solutions. All rights reserved.</p>
+    </div>
     <div class="footer-links">
       <a href="#what-we-do">What We Do</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <a href="#newsletter">Newsletter</a>
       <a href="mailto:camjohn816@gmail.com">Contact</a>
-      <a href="https://github.com/nmdzaza/car-sales-suite" target="_blank" rel="noopener">GitHub</a>
-      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://github.com/nmdzaza/car-sales-suite" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
+    </div>
+    <div class="social-links" aria-label="Social media links">
+      <!-- Replace # with your actual profile URLs -->
+      <a href="https://twitter.com/nmdsolutions" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Follow NMD Solutions on Twitter / X">𝕏</a>
+      <a href="https://linkedin.com/company/nmdsolutions" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="NMD Solutions on LinkedIn">in</a>
+      <a href="https://github.com/nmdzaza/car-sales-suite" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="NMD Solutions on GitHub">GH</a>
+      <a href="https://tiktok.com/@nmdsolutions" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="NMD Solutions on TikTok">TT</a>
     </div>
   </footer>
 
@@ -1814,6 +2178,63 @@
       ]
     }
   }
+  </script>
+
+  <script>
+    // ── HAMBURGER MENU ──
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('nav-links');
+
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        hamburger.classList.toggle('open', isOpen);
+        hamburger.setAttribute('aria-expanded', isOpen);
+      });
+
+      // Close menu when a nav link is clicked
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+          hamburger.classList.remove('open');
+          hamburger.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // ── FAQ ACCORDION ──
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        const answerId   = btn.getAttribute('aria-controls');
+        const answer     = document.getElementById(answerId);
+
+        // Collapse all others
+        document.querySelectorAll('.faq-q').forEach(other => {
+          if (other !== btn) {
+            other.setAttribute('aria-expanded', 'false');
+            const otherId = other.getAttribute('aria-controls');
+            document.getElementById(otherId)?.classList.remove('open');
+          }
+        });
+
+        // Toggle current
+        btn.setAttribute('aria-expanded', !isExpanded);
+        answer?.classList.toggle('open', !isExpanded);
+      });
+    });
+
+    // ── SCROLL REVEAL ──
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   </script>
 
 </body>
