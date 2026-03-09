@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow:
+
+Sitemap: https://nmdzaza.github.io/nmd-solutions/sitemap.xml

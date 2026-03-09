@@ -16,11 +16,17 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nmdzaza.github.io/nmd-solutions/" />
   <meta property="og:site_name" content="NMD Solutions" />
+  <meta property="og:image" content="https://nmdzaza.github.io/nmd-solutions/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="NMD Solutions — AI Sales System for Car Dealerships" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="NMD Solutions — AI Sales System for Car Dealerships" />
   <meta name="twitter:description" content="AI-powered lead generation and outreach built inside Claude Desktop. iMessage, email, buyer leads, conquest — no CRM subscription required." />
+  <meta name="twitter:image" content="https://nmdzaza.github.io/nmd-solutions/og-image.png" />
+  <meta name="twitter:image:alt" content="NMD Solutions — AI Sales System for Car Dealerships" />
 
   <!-- Schema.org structured data -->
   <script type="application/ld+json">
@@ -51,6 +57,15 @@
     ],
     "sameAs": ["https://github.com/nmdzaza/car-sales-suite"]
   }
+  </script>
+
+  <!-- Google Analytics — replace G-XXXXXXXXXX with your Measurement ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
   </script>
 
   <style>
@@ -664,6 +679,77 @@
       footer { flex-direction: column; text-align: center; }
     }
 
+    /* ── LEAD RETAINER ── */
+    .retainer-box {
+      margin-top: 2.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+
+    .retainer-box h3 { font-size: 1.2rem; color: var(--white); margin-bottom: 0.75rem; }
+    .retainer-box > p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.6rem; }
+    .retainer-note { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.25rem; }
+
+    .retainer-tiers { display: flex; gap: 2rem; flex-wrap: wrap; }
+
+    .retainer-tier {
+      flex: 1;
+      min-width: 200px;
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .retainer-tier.featured { border-color: rgba(230, 51, 41, 0.3); }
+
+    .retainer-tier-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.75rem;
+      border-radius: 100px;
+    }
+
+    .retainer-tier-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; color: var(--muted); }
+    .retainer-tier.featured .retainer-tier-label { color: var(--accent); }
+    .retainer-tier-price { font-size: 2rem; font-weight: 800; color: var(--white); }
+    .retainer-tier-price span { font-size: 1rem; color: var(--muted); }
+
+    /* ── ADD-ONS ── */
+    .addons-section { margin-top: 2.5rem; }
+    .addons-section h3 { font-size: 1.15rem; color: var(--white); margin-bottom: 1.25rem; }
+
+    .addon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .addon-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .addon-label { font-size: 0.92rem; color: var(--text); }
+    .addon-price { color: var(--green); font-weight: 700; white-space: nowrap; margin-left: 1rem; }
+
     /* ── UTILITY ── */
     .mt-2 { margin-top: 2rem; }
     .mt-3 { margin-top: 3rem; }
@@ -677,7 +763,7 @@
 
   <!-- ════════════════════════════════════ NAV ════════════════════════════════════ -->
   <nav>
-    <a href="#" class="nav-logo">NMD<span>.</span>Solutions</a>
+    <a href="#hero" class="nav-logo">NMD<span>.</span>Solutions</a>
     <ul class="nav-links">
       <li><a href="#what-we-do">What We Do</a></li>
       <li><a href="#how-it-works">How It Works</a></li>
@@ -689,7 +775,7 @@
   </nav>
 
   <!-- ════════════════════════════════════ HERO ════════════════════════════════════ -->
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="container">
       <div class="hero-badge">Built for Car Dealerships &amp; Sales Associates</div>
       <h1>Your Dealership's <span>AI Sales System</span> — No Extra App Required</h1>
@@ -1014,12 +1100,14 @@
           <p style="margin-top:0.75rem;"><strong style="color:var(--text)">Pool 3 — Your Own Denied &amp; Dead Leads:</strong> The dealership's existing leads.csv is a goldmine. Denied finance leads from 6 months ago may now qualify. Dead leads who went cold in winter may be ready now. Claude works them with reactivation messages timed to what actually moves the needle.</p>
 
           <ul class="feature-list" style="margin-top:1.5rem;">
-            <li>Scans Reddit for buyer intent posts in your market city and surrounding areas</li>
+            <li>Scans Reddit for buyer intent posts in your market city and surrounding areas (typically 30–50 mile radius from your dealer ZIP)</li>
             <li>Pulls Craigslist Wanted section — people who posted what they're looking for</li>
             <li>Monitors Twitter/X for car shopping signals in your geo</li>
             <li>Searches OfferUp and Facebook Marketplace WTB (Want to Buy) posts</li>
             <li>Subprime-specific search across Reddit and finance forums for bad credit buyers</li>
             <li>Works denied finance leads from leads.csv with "second chance" reactivation messages</li>
+            <li>Scanning runs on-demand — associate triggers a pull each session; results reflect posts from the past 24–72 hours depending on platform</li>
+            <li>Automatic deduplication: leads already in leads.csv are detected by phone/email and skipped to prevent double outreach</li>
             <li>All discovered leads are imported into the CRM tracker automatically</li>
             <li>Personalized outreach built for every lead based on what they actually posted</li>
           </ul>
@@ -1214,11 +1302,11 @@
           <div class="featured-badge">Most Popular</div>
           <div class="price-tier">Tier 2</div>
           <div class="price-name">Full Dealership Team Setup</div>
-          <div class="price-amount">$1,500 <span>+ $200/associate/mo</span></div>
-          <div class="price-sub">For dealerships running the whole floor on the system</div>
+          <div class="price-amount">$1,500 <span>one-time setup</span></div>
+          <div class="price-sub">For dealerships running the whole floor on the system — then $200/associate/mo for ongoing updates &amp; support</div>
           <ul class="price-includes">
             <li>Everything in Tier 1 for up to 10 associates</li>
-            <li>Additional associates: $150 each</li>
+            <li>Additional associate installs beyond 10: $150 setup each</li>
             <li>Custom dealership branding baked into all templates</li>
             <li>Shared pipeline with manager-level view across the team</li>
             <li>Monthly 1-hour group training session</li>
@@ -1301,55 +1389,54 @@
           </table>
         </div>
 
-        <div style="margin-top:2.5rem; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:2rem;">
-          <h3 style="font-size:1.2rem; color:var(--white); margin-bottom:0.75rem;">Exclusive Lead Retainer</h3>
-          <p style="color:var(--muted); font-size:0.95rem; margin-bottom:1.25rem;">
-            Lock your market. We generate and deliver a fixed number of exclusive hot leads every month to one dealership.
-            Same-market competitors don't get them. Each lead comes with name, source, vehicle interest, contact info, and a ready-to-send outreach draft.
-          </p>
-          <div style="display:flex; gap:2rem; flex-wrap:wrap;">
-            <div style="flex:1; min-width:200px; background:var(--dark); border:1px solid var(--border); border-radius:10px; padding:1.25rem; text-align:center;">
-              <div style="font-size:0.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem;">10 Exclusive Hot Leads/mo</div>
-              <div style="font-size:2rem; font-weight:800; color:var(--white);">$1,500<span style="font-size:1rem; color:var(--muted);">/mo</span></div>
+        <div class="retainer-box">
+          <h3>Exclusive Lead Retainer</h3>
+          <p>Lock your market. We generate and deliver a fixed number of exclusive hot leads every month to one dealership. Same-market competitors don't get them. Each lead comes with name, source, vehicle interest, contact info, and a ready-to-send outreach draft.</p>
+          <p class="retainer-note">Month-to-month. Cancel anytime with 30 days notice. No annual commitment required.</p>
+          <div class="retainer-tiers">
+            <div class="retainer-tier">
+              <div class="retainer-tier-label">10 Exclusive Hot Leads/mo</div>
+              <div class="retainer-tier-price">$1,500<span>/mo</span></div>
             </div>
-            <div style="flex:1; min-width:200px; background:var(--dark); border:1px solid rgba(230,51,41,0.3); border-radius:10px; padding:1.25rem; text-align:center;">
-              <div style="font-size:0.75rem; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem;">20 Exclusive Hot Leads/mo</div>
-              <div style="font-size:2rem; font-weight:800; color:var(--white);">$2,500<span style="font-size:1rem; color:var(--muted);">/mo</span></div>
+            <div class="retainer-tier featured">
+              <div class="retainer-tier-badge">Most Popular</div>
+              <div class="retainer-tier-label">20 Exclusive Hot Leads/mo</div>
+              <div class="retainer-tier-price">$2,500<span>/mo</span></div>
             </div>
-            <div style="flex:1; min-width:200px; background:var(--dark); border:1px solid var(--border); border-radius:10px; padding:1.25rem; text-align:center;">
-              <div style="font-size:0.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem;">30 Exclusive Hot Leads/mo</div>
-              <div style="font-size:2rem; font-weight:800; color:var(--white);">$3,000<span style="font-size:1rem; color:var(--muted);">/mo</span></div>
+            <div class="retainer-tier">
+              <div class="retainer-tier-label">30 Exclusive Hot Leads/mo</div>
+              <div class="retainer-tier-price">$3,000<span>/mo</span></div>
             </div>
           </div>
         </div>
 
         <!-- Add-ons -->
-        <div style="margin-top:2.5rem;">
-          <h3 style="font-size:1.15rem; color:var(--white); margin-bottom:1.25rem;">Add-On Services</h3>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem;">
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:0.92rem; color:var(--text);">Extra associate installs (beyond included)</span>
-              <span style="color:var(--green); font-weight:700; white-space:nowrap; margin-left:1rem;">$150/assoc</span>
+        <div class="addons-section">
+          <h3>Add-On Services</h3>
+          <div class="addon-grid">
+            <div class="addon-item">
+              <span class="addon-label">Extra associate installs (beyond included)</span>
+              <span class="addon-price">$150/assoc</span>
             </div>
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:0.92rem; color:var(--text);">Custom HTML email template (branded)</span>
-              <span style="color:var(--green); font-weight:700; white-space:nowrap; margin-left:1rem;">$250</span>
+            <div class="addon-item">
+              <span class="addon-label">Custom HTML email template (branded)</span>
+              <span class="addon-price">$250</span>
             </div>
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:0.92rem; color:var(--text);">Custom iMessage sequence (branded cadence)</span>
-              <span style="color:var(--green); font-weight:700; white-space:nowrap; margin-left:1rem;">$150</span>
+            <div class="addon-item">
+              <span class="addon-label">Custom iMessage sequence (branded cadence)</span>
+              <span class="addon-price">$150</span>
             </div>
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:0.92rem; color:var(--text);">CRM export to VinSolutions / DealerSocket</span>
-              <span style="color:var(--green); font-weight:700; white-space:nowrap; margin-left:1rem;">$500</span>
+            <div class="addon-item">
+              <span class="addon-label">CRM export to VinSolutions / DealerSocket</span>
+              <span class="addon-price">$500</span>
             </div>
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:0.92rem; color:var(--text);">Monthly manager pipeline report</span>
-              <span style="color:var(--green); font-weight:700; white-space:nowrap; margin-left:1rem;">$100/mo</span>
+            <div class="addon-item">
+              <span class="addon-label">Monthly manager pipeline report</span>
+              <span class="addon-price">$100/mo</span>
             </div>
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:0.92rem; color:var(--text);">Done-for-you outreach (we run it, not the associate)</span>
-              <span style="color:var(--green); font-weight:700; white-space:nowrap; margin-left:1rem;">$750/mo</span>
+            <div class="addon-item">
+              <span class="addon-label">Done-for-you outreach (we run it, not the associate)</span>
+              <span class="addon-price">$750/mo</span>
             </div>
           </div>
         </div>
@@ -1477,7 +1564,7 @@
 
         <div class="faq-item">
           <div class="faq-q">Is this legal? What about TCPA and CAN-SPAM?</div>
-          <div class="faq-a">The system drafts messages — the associate sends them. It's no different from using a template library. It does not auto-spam anyone, it does not blast mass texts without approval, and it requires the associate to approve every outreach before it goes. For SMS specifically: TCPA rules apply the same as any outreach — the associate should follow their dealership's compliance guidelines. We recommend only texting people who have provided a number in a buying context.</div>
+          <div class="faq-a">The system drafts messages — the associate sends them. It's no different from using a template library. It does not auto-spam anyone, it does not blast mass texts without approval, and it requires the associate to approve every outreach before it goes. Legal responsibility for outreach compliance rests entirely with the dealership and its associates — not with NMD Solutions. For SMS specifically: TCPA requires prior express written consent for marketing texts. Associates should only text numbers obtained in a legitimate buying context and must follow their dealership's compliance guidelines. For email: CAN-SPAM requires a physical address and an opt-out mechanism in commercial emails — the associate is responsible for ensuring these requirements are met. We strongly recommend consulting your dealership's legal counsel before running any outreach campaign.</div>
         </div>
 
         <div class="faq-item">
@@ -1497,7 +1584,7 @@
 
         <div class="faq-item">
           <div class="faq-q">What markets are you currently locking for White Label?</div>
-          <div class="faq-a">We're currently onboarding clients in the Phoenix metro area (Chandler, Gilbert, Mesa, Tempe, Scottsdale, Peoria, Surprise) and expanding to other major markets. If you want exclusivity in your market, reach out now — once a market is locked for one client, competitors in that metro are blocked for the duration of the license.</div>
+          <div class="faq-a">We're currently onboarding clients in the Phoenix metro area (Chandler, Gilbert, Mesa, Tempe, Scottsdale, Peoria, Surprise) — and the Phoenix metro is still open as of this writing. We are also expanding to other major US markets on a first-come basis. Once a market is locked for one client, all competitors in that metro are blocked from acquiring the system for the duration of the license. If you're in a market you want locked, contact us now — we cannot hold markets without a signed agreement and first month's payment.</div>
         </div>
 
         <div class="faq-item">
@@ -1572,6 +1659,8 @@
       <a href="#faq">FAQ</a>
       <a href="mailto:camjohn816@gmail.com">Contact</a>
       <a href="https://github.com/nmdzaza/car-sales-suite" target="_blank" rel="noopener">GitHub</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
     </div>
   </footer>
 
@@ -1591,18 +1680,58 @@
       },
       {
         "@type": "Question",
-        "name": "Where is our lead data stored?",
+        "name": "What's the difference between Claude Pro and Claude Max for this system?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "All data is local — it lives in files on the associate's computer. Nothing is uploaded to a cloud server. We don't have access to any lead or pipeline data at any time."
+          "text": "Claude Pro is great for associates running 1–3 lead campaigns per day. Claude Max is unlimited usage — better for heavy users doing batch imports of 20+ leads daily and using all four modules in the same session. For a high-volume BDC or internet sales team, Max is the right call."
         }
       },
       {
         "@type": "Question",
-        "name": "Does the system auto-send messages without approval?",
+        "name": "Will this work with our existing CRM (VinSolutions, DealerSocket, etc.)?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Every message goes through a draft → review → approve flow. Claude shows the full message before anything is sent and waits for the associate to confirm."
+          "text": "The system has its own built-in CSV tracker that works standalone. For integration with VinSolutions, DealerSocket, or other CRMs, we offer a one-time CRM export service for $500."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where is our lead data stored? Who has access to it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All data is local — it lives in files on the associate's computer (leads.csv, dealer-profile.md). Nothing is uploaded to a cloud server. We don't have access to any lead or pipeline data at any time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if the associate gets a new computer or switches Claude accounts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nothing is stored in the cloud, so switching machines is just a reinstall. The lead data (leads.csv) and dealer profile (dealer-profile.md) are local files — they copy those over to the new machine and the system picks up where it left off. The reinstall takes about 20 minutes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the system auto-send messages without the associate approving them?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Every message goes through a draft → review → approve flow. Claude shows the full message before anything is sent and waits for the associate to confirm. Gmail drafts still require the associate to open Gmail and click Send themselves."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this legal? What about TCPA and CAN-SPAM?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The system drafts messages — the associate sends them. Legal responsibility for outreach compliance rests entirely with the dealership and its associates. TCPA requires prior express written consent for marketing texts. Associates should only text numbers obtained in a legitimate buying context. For email, CAN-SPAM requires a physical address and opt-out mechanism."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can this post to Reddit or Twitter automatically?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The system writes the reply or DM text for review, but the associate copies and pastes it themselves from their own account. Automated posting would violate platform terms of service."
         }
       },
       {
@@ -1610,15 +1739,31 @@
         "name": "How long does the install take?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The technical install takes about 20 minutes. The included live walkthrough session is 45 minutes. Most associates are sending their first lead within the first hour after walkthrough."
+          "text": "The technical install takes about 20 minutes. The included live walkthrough session is 45 minutes. Most associates are sending their first real lead within the first hour after the walkthrough ends."
         }
       },
       {
         "@type": "Question",
-        "name": "Will this work with our existing CRM?",
+        "name": "Do you offer a trial or demo?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The system has its own built-in CSV tracker that works standalone. For integration with VinSolutions, DealerSocket, or other CRMs, we offer a one-time export service for $500."
+          "text": "We'll do a live demo call where we walk through the system in real time — you can see exactly what it does before paying anything. Contact us to schedule one."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What markets are you currently locking for White Label?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We're currently onboarding clients in the Phoenix metro area (Chandler, Gilbert, Mesa, Tempe, Scottsdale, Peoria, Surprise) and the Phoenix metro is still open as of this writing. We are expanding to other major US markets on a first-come basis. Once a market is locked, competitors in that metro are blocked for the duration of the license."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do the leads you sell directly compare to Cars.com or AutoTrader leads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Very differently. Paid leads from Cars.com and AutoTrader are submitted forms sold to 3–5 dealerships simultaneously. Our buyer leads are people who posted publicly that they're in the market — we find them before anyone contacts them, and the outreach is the first response they get. The exclusive hot lead tier means no other dealership gets the same lead."
         }
       }
     ]
