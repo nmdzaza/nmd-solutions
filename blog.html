@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources & Scripts — NMD Solutions</title>
+  <meta name="description" content="Free outreach scripts, lead sourcing tips, and real examples for car dealership sales associates using AI." />
+  <link rel="canonical" href="https://nmdzaza.github.io/nmd-solutions/blog.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <style>
+    :root {
+      --black: #0a0a0a; --dark: #111111; --card: #181818;
+      --border: #2a2a2a; --accent: #e63329; --accent-light: #ff4d42;
+      --gold: #f5a623; --text: #e8e8e8; --muted: #888888;
+      --white: #ffffff; --green: #22c55e;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--black); color: var(--text); line-height: 1.75; font-size: 17px; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(10,10,10,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 clamp(1.5rem,5vw,4rem); display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-logo { font-size: 1.15rem; font-weight: 700; color: var(--white); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { font-size: 0.88rem; color: var(--muted); text-decoration: none; }
+    .nav-back:hover { color: var(--white); }
+    main { max-width: 1000px; margin: 0 auto; padding: clamp(3rem,8vw,6rem) clamp(1.5rem,5vw,3rem); }
+    .page-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+    h1 { font-size: clamp(2rem,5vw,3rem); font-weight: 800; color: var(--white); letter-spacing: -1px; margin-bottom: 1rem; line-height: 1.1; }
+    .intro { font-size: 1.1rem; color: var(--muted); max-width: 620px; margin-bottom: 4rem; line-height: 1.75; }
+    h2 { font-size: 1.6rem; font-weight: 800; color: var(--white); margin-bottom: 0.75rem; letter-spacing: -0.5px; }
+    h3 { font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+    p { color: var(--muted); margin-bottom: 1rem; line-height: 1.8; }
+    p strong { color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .post-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 5rem; }
+    .post-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 2rem; display: flex; flex-direction: column; }
+    .post-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+    .post-card h2 { font-size: 1.15rem; margin-bottom: 0.75rem; }
+    .post-card p { font-size: 0.92rem; flex: 1; }
+    .post-card .read-more { display: inline-block; margin-top: 1.25rem; font-size: 0.88rem; font-weight: 700; color: var(--accent); }
+    .post-card .read-more:hover { text-decoration: underline; }
+    .script-section { margin-bottom: 4rem; }
+    .script-block {
+      background: #0d1117; border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.5rem; font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+      font-size: 0.85rem; line-height: 1.7; overflow-x: auto; margin: 1.25rem 0;
+      position: relative;
+    }
+    .script-block .label { color: var(--gold); font-weight: 600; display: block; margin-bottom: 0.5rem; }
+    .script-block .body { color: var(--white); }
+    .script-block .note { color: #6e7681; display: block; margin-top: 0.5rem; }
+    .copy-btn {
+      position: absolute; top: 1rem; right: 1rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: 6px;
+      color: var(--muted); font-size: 0.75rem; padding: 0.3rem 0.7rem;
+      cursor: pointer; font-family: inherit; transition: color 0.2s, border-color 0.2s;
+    }
+    .copy-btn:hover { color: var(--white); border-color: var(--accent); }
+    .tip-box { background: rgba(34,197,94,0.07); border: 1px solid rgba(34,197,94,0.2); border-radius: 10px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .tip-box p { color: var(--text); font-size: 0.92rem; margin: 0; }
+    .tip-box strong { color: var(--green); }
+    .newsletter-inline { background: var(--dark); border: 1px solid var(--border); border-radius: 14px; padding: 2rem; text-align: center; margin-top: 4rem; }
+    .newsletter-inline h3 { color: var(--white); margin-bottom: 0.5rem; }
+    .newsletter-inline p { font-size: 0.92rem; margin-bottom: 1.25rem; }
+    .nl-form { display: flex; gap: 0.75rem; max-width: 400px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+    .nl-input { flex: 1; min-width: 200px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem 1rem; font-size: 0.92rem; color: var(--text); font-family: inherit; outline: none; }
+    .nl-input:focus { border-color: var(--green); }
+    .nl-input::placeholder { color: var(--muted); }
+    .nl-btn { background: var(--green); color: #000; border: none; padding: 0.7rem 1.25rem; border-radius: 8px; font-weight: 700; font-size: 0.92rem; cursor: pointer; font-family: inherit; }
+    footer { border-top: 1px solid var(--border); padding: 2rem clamp(1.5rem,5vw,4rem); text-align: center; font-size: 0.85rem; color: var(--muted); }
+    footer a { color: var(--muted); margin: 0 0.75rem; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">NMD<span>.</span>Solutions</a>
+    <a href="index.html" class="nav-back">← Back to Home</a>
+  </nav>
+
+  <main>
+    <p class="page-label">Resources &amp; Scripts</p>
+    <h1>Free Scripts, Tips &amp; Real Examples From the Floor</h1>
+    <p class="intro">Everything here is free. Real outreach scripts, lead sourcing strategies, and word-for-word messages that have actually worked on dealership floors in Phoenix. Take what's useful and run it.</p>
+
+    <!-- Featured articles -->
+    <div class="post-grid">
+      <div class="post-card">
+        <div class="post-tag">Lead Sourcing</div>
+        <h2>How We Found 12 Buyer Leads on Reddit in One Afternoon</h2>
+        <p>A walkthrough of exactly what search terms we used, what posts we flagged, and what the first outreach message looked like — with the actual response rate.</p>
+        <span class="read-more">Full guide below ↓</span>
+      </div>
+      <div class="post-card">
+        <div class="post-tag">Outreach Scripts</div>
+        <h2>5 iMessage Scripts That Get Replies From Private Sellers</h2>
+        <p>Conquest outreach is word-sensitive. These are the five templates that consistently get a response from Craigslist and OfferUp sellers in the Phoenix market.</p>
+        <span class="read-more">Scripts below ↓</span>
+      </div>
+      <div class="post-card">
+        <div class="post-tag">Dead Lead Reactivation</div>
+        <h2>The "Second Chance" Message That Reopened 3 Dead Deals in One Week</h2>
+        <p>Word-for-word the reactivation message we use for leads who went cold 90+ days ago. Simple, direct, no desperation. Works on subprime leads especially well.</p>
+        <span class="read-more">Script below ↓</span>
+      </div>
+    </div>
+
+    <!-- Script section 1 -->
+    <div class="script-section">
+      <p class="page-label">Buyer Lead Outreach</p>
+      <h2>iMessage Scripts for Buyer Leads (Reddit &amp; Craigslist Wanted)</h2>
+      <p>These are the three message angles we rotate when reaching out to buyers who posted publicly that they're looking for a car. Short, warm, no pressure.</p>
+
+      <h3>Script 1 — Budget-focused buyer</h3>
+      <p><em>Use when: buyer mentioned a specific budget or price range in their post</em></p>
+      <div class="script-block">
+        <span class="label">iMessage Draft</span>
+        <span class="body">Hey [Name]! Saw your post about looking for something around [budget]. I'm with [Dealership] in [City] — we've got a few options right in that range I think you'd actually like. No pressure, just wanted to reach out before they move. Want me to send over what we have?</span>
+        <span class="note">// Keep it short. One question at the end. No inventory URL in first message.</span>
+      </div>
+
+      <h3>Script 2 — Specific vehicle buyer</h3>
+      <p><em>Use when: buyer named a specific make/model they're looking for</em></p>
+      <div class="script-block">
+        <span class="label">iMessage Draft</span>
+        <span class="body">Hey! Noticed you're looking for a [Make/Model]. We just got one in at [Dealership] — [year], [mileage], clean title. Figured I'd reach out before it gets listed. Want the details?</span>
+        <span class="note">// If you don't have the exact vehicle, swap for closest match and say so honestly.</span>
+      </div>
+
+      <h3>Script 3 — General in-market buyer</h3>
+      <p><em>Use when: buyer posted they're shopping but didn't specify a vehicle</em></p>
+      <div class="script-block">
+        <span class="label">iMessage Draft</span>
+        <span class="body">Hey [Name] — saw you're in the market. I'm at [Dealership] in [City]. If you haven't found something yet, happy to help narrow it down — no dealership runaround, just straight answers. What are you actually looking for?</span>
+        <span class="note">// The last question is intentional. Opens a conversation instead of closing one.</span>
+      </div>
+
+      <div class="tip-box">
+        <p><strong>Tip:</strong> Send between 9am–11am or 4pm–6pm local time. These windows consistently get the highest reply rates from buyer intent leads. Avoid Mondays before noon.</p>
+      </div>
+    </div>
+
+    <!-- Script section 2 -->
+    <div class="script-section">
+      <p class="page-label">Conquest Outreach</p>
+      <h2>iMessage Scripts for Private Sellers (Craigslist, OfferUp, Facebook)</h2>
+      <p>Conquest messages work best when they don't sound like conquest. Lead with value — the seller wants out of the car. Make that easy.</p>
+
+      <h3>Trade-In Flip Script</h3>
+      <p><em>Use when: seller's post says they want to upgrade or buy something newer</em></p>
+      <div class="script-block">
+        <span class="label">iMessage Draft</span>
+        <span class="body">Hey! Saw your [Year/Make/Model] on [Platform]. If you're looking to upgrade, we can take it in on trade and skip the private sale headache — no strangers at your house, no haggling over $200. Want a quick offer? Takes about 5 minutes. 🤝</span>
+        <span class="note">// The emoji does measurable work here. Don't remove it.</span>
+      </div>
+
+      <h3>Direct Purchase Script</h3>
+      <p><em>Use when: seller just wants out, no upgrade mentioned</em></p>
+      <div class="script-block">
+        <span class="label">iMessage Draft</span>
+        <span class="body">Hey — saw your [Year/Make/Model] listed. I'm a buyer rep at [Dealership]. If you'd rather skip the private sale process and get a fast cash offer, I can get you a number today. Interested?</span>
+        <span class="note">// "Cash offer" language converts better than "trade-in" when no upgrade is mentioned.</span>
+      </div>
+    </div>
+
+    <!-- Script section 3 -->
+    <div class="script-section">
+      <p class="page-label">Dead Lead Reactivation</p>
+      <h2>The 90-Day Reactivation Message</h2>
+      <p>For leads who went cold — test drive no-shows, old internet leads, denied finance from 3–6 months ago. One message, zero desperation.</p>
+
+      <div class="script-block">
+        <span class="label">iMessage Draft — General Reactivation</span>
+        <span class="body">Hey [Name] — [Your Name] from [Dealership]. We talked a while back about a car and I know the timing wasn't right. Just checking in — still in the market or did you find something? No pressure either way, just didn't want to lose touch.</span>
+        <span class="note">// "Did you find something?" is the magic phrase. It's non-threatening and gets a reply even from people who did buy elsewhere.</span>
+      </div>
+
+      <div class="script-block">
+        <span class="label">iMessage Draft — Subprime / Second-Chance Reactivation</span>
+        <span class="body">Hey [Name] — [Your Name] at [Dealership]. I know we couldn't get you approved last time, but I wanted to reach back out. We've added some new lenders who work with [credit situation] and I think we have a better shot now. Would you want to try again?</span>
+        <span class="note">// Be specific about why now is different. Vague reactivation doesn't work on denied leads.</span>
+      </div>
+
+      <div class="tip-box">
+        <p><strong>Real result:</strong> In one session using these reactivation scripts on a 90-day-old dead lead list, one Phoenix associate booked 3 appointments from 18 messages sent. That's a 16% booking rate from leads most dealers had written off entirely.</p>
+      </div>
+    </div>
+
+    <!-- Reddit sourcing guide -->
+    <div class="script-section">
+      <p class="page-label">Lead Sourcing Guide</p>
+      <h2>Finding Buyer Leads on Reddit — The Exact Search Strategy</h2>
+      <p>Reddit has thousands of buyer-intent posts every week. The trick is knowing which subreddits to watch and what language signals real buying intent vs. casual browsing.</p>
+
+      <h3>Subreddits to monitor</h3>
+      <p>Start with these. Each has a steady flow of purchase-intent posts from real buyers:</p>
+      <div class="script-block">
+        <span class="label">High-intent subreddits</span>
+        <span class="body">r/whatcarshouldIbuy — highest intent, actively deciding
+r/askcarsales — buyers talking to associates, warm leads
+r/personalfinance — "need a car, bad credit" threads
+r/phoenix (or your city sub) — hyper-local buyer posts
+r/frugalmalefashion / r/beermoney — adjacent, occasional vehicle needs</span>
+      </div>
+
+      <h3>Keywords that signal real buying intent</h3>
+      <div class="script-block">
+        <span class="label">Search terms that find buyers</span>
+        <span class="body">"looking to buy" + [city]
+"in the market for"
+"need a car" + [budget]
+"520 credit score" OR "bad credit" + "need a car"
+"trade in" + "worth it"
+"first car" + [city]
+"reliable car under $[amount]"</span>
+      </div>
+
+      <div class="tip-box">
+        <p><strong>How the NMD system handles this:</strong> When you run the buyer lead pull in Claude Desktop, it searches these terms and surfaces posts from the past 48–72 hours within your market radius automatically. You just review the list and approve which ones to reach out to.</p>
+      </div>
+    </div>
+
+    <!-- Inline newsletter -->
+    <div class="newsletter-inline">
+      <h3>Get New Scripts in Your Inbox</h3>
+      <p>We add new outreach scripts, lead sourcing angles, and real floor examples every few weeks. Free. Unsubscribe anytime.</p>
+      <form class="nl-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" aria-label="Newsletter signup">
+        <input class="nl-input" type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+        <input type="hidden" name="source" value="blog_page" />
+        <button class="nl-btn" type="submit">Subscribe Free</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <a href="index.html">Home</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="mailto:camjohn816@gmail.com">Contact</a>
+    <br><br>
+    &copy; 2026 NMD Solutions · Chandler, AZ
+  </footer>
+
+  <script>
+    document.querySelectorAll('.script-block').forEach(block => {
+      const btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.textContent = 'Copy';
+      btn.setAttribute('aria-label', 'Copy script to clipboard');
+      block.style.position = 'relative';
+      block.appendChild(btn);
+      btn.addEventListener('click', () => {
+        const text = block.querySelector('.body')?.textContent || '';
+        navigator.clipboard.writeText(text.trim()).then(() => {
+          btn.textContent = 'Copied!';
+          setTimeout(() => btn.textContent = 'Copy', 2000);
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

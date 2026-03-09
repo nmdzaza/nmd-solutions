@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — NMD Solutions</title>
+  <meta name="description" content="Meet the team behind NMD Solutions — the AI sales system built for car dealerships in Phoenix, AZ." />
+  <link rel="canonical" href="https://nmdzaza.github.io/nmd-solutions/about.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <style>
+    :root {
+      --black: #0a0a0a; --dark: #111111; --card: #181818;
+      --border: #2a2a2a; --accent: #e63329; --accent-light: #ff4d42;
+      --text: #e8e8e8; --muted: #888888; --white: #ffffff; --green: #22c55e;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--black); color: var(--text); line-height: 1.75; font-size: 17px; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(10,10,10,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 clamp(1.5rem,5vw,4rem); display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-logo { font-size: 1.15rem; font-weight: 700; color: var(--white); text-decoration: none; letter-spacing: -0.5px; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { font-size: 0.88rem; color: var(--muted); text-decoration: none; }
+    .nav-back:hover { color: var(--white); }
+    main { max-width: 860px; margin: 0 auto; padding: clamp(3rem,8vw,6rem) clamp(1.5rem,5vw,3rem); }
+    .page-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+    h1 { font-size: clamp(2rem,5vw,3rem); font-weight: 800; color: var(--white); letter-spacing: -1px; margin-bottom: 1.5rem; line-height: 1.1; }
+    h2 { font-size: 1.4rem; font-weight: 700; color: var(--white); margin: 2.5rem 0 0.75rem; }
+    p { color: var(--muted); margin-bottom: 1.1rem; line-height: 1.8; }
+    p strong { color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .founder-card {
+      display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 2.5rem; margin: 3rem 0;
+    }
+    .founder-avatar {
+      width: 100px; height: 100px; border-radius: 50%;
+      background: rgba(230,51,41,0.15); border: 2px solid rgba(230,51,41,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; font-weight: 900; color: var(--accent); flex-shrink: 0;
+    }
+    .founder-info { flex: 1; }
+    .founder-name { font-size: 1.3rem; font-weight: 800; color: var(--white); margin-bottom: 0.25rem; }
+    .founder-role { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 1rem; }
+    .founder-bio { font-size: 0.95rem; color: var(--muted); line-height: 1.8; }
+    .value-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin: 2rem 0; }
+    .value-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+    .value-card .icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .value-card h3 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+    .value-card p { font-size: 0.88rem; color: var(--muted); margin: 0; }
+    .cta-box { background: linear-gradient(135deg,#1a0d0c,#181818); border: 1px solid rgba(230,51,41,0.3); border-radius: 16px; padding: 2.5rem; text-align: center; margin-top: 3rem; }
+    .cta-box h2 { margin-top: 0; }
+    .cta-box p { max-width: 480px; margin: 0 auto 1.75rem; }
+    .btn-primary { display: inline-block; background: var(--accent); color: var(--white); padding: 0.85rem 2rem; border-radius: 8px; font-weight: 700; text-decoration: none; transition: background 0.2s; }
+    .btn-primary:hover { background: var(--accent-light); text-decoration: none; }
+    footer { border-top: 1px solid var(--border); padding: 2rem clamp(1.5rem,5vw,4rem); text-align: center; font-size: 0.85rem; color: var(--muted); }
+    footer a { color: var(--muted); margin: 0 0.75rem; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">NMD<span>.</span>Solutions</a>
+    <a href="index.html" class="nav-back">← Back to Home</a>
+  </nav>
+
+  <main>
+    <p class="page-label">About NMD Solutions</p>
+    <h1>Built on the Floor.<br>Not in a Boardroom.</h1>
+
+    <p>NMD Solutions is a one-person operation out of Chandler, Arizona, built specifically for car dealerships and sales associates who are tired of bloated CRM platforms and generic lead services that don't deliver.</p>
+
+    <p>The system came out of a simple observation: <strong>the tools that dealerships pay the most for are the ones associates use the least.</strong> VinSolutions, DealerSocket, AutoTrader leads — expensive, overcomplicated, and still requiring the associate to do all the real outreach work manually. Meanwhile, buyers are posting on Reddit, Craigslist, and Twitter every day — and nobody from the dealership is watching.</p>
+
+    <p>So we built a system that runs entirely inside Claude Desktop — on the associate's own computer, with their own leads, their own data, and no monthly platform fee. iMessage automation, live buyer sourcing, conquest leads, and a built-in CRM tracker. One install. Same day. No IT department.</p>
+
+    <div class="founder-card">
+      <div class="founder-avatar" aria-hidden="true">N</div>
+      <div class="founder-info">
+        <div class="founder-name">NMD Solutions Founder</div>
+        <div class="founder-role">Builder · Phoenix Metro, AZ</div>
+        <p class="founder-bio">
+          Based in Chandler, AZ. Built this system after watching friends in car sales waste hours on manual outreach and expensive tools that never got used. Spent months refining the prompt architecture, outreach templates, and CRM tracker to work for real dealership workflows — not hypothetical ones. The first version was installed on a friend's desk in a single afternoon. It's been live and selling since.
+        </p>
+        <p class="founder-bio" style="margin-top:0.75rem;">
+          If you want to talk to the person who actually built and maintains this system, email <a href="mailto:camjohn816@gmail.com">camjohn816@gmail.com</a> or WhatsApp directly. There's no support tier or ticket queue — you get a direct line.
+        </p>
+      </div>
+    </div>
+
+    <h2>What We Actually Believe</h2>
+
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="icon">🔒</div>
+        <h3>Your data is yours</h3>
+        <p>Everything runs locally. We never see your leads, your pipeline, or your dealer profile. Not stored in the cloud. Not shared anywhere.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">💰</div>
+        <h3>No platform tax</h3>
+        <p>You pay us once to build and install the system. You pay Anthropic directly for Claude. No middleman markup, no per-seat fee, no surprise renewals.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">🧑‍💼</div>
+        <h3>Associates run it — not IT</h3>
+        <p>We designed this so a sales associate with no tech background can run the full system solo by day two. No admin panel. No training portal. Just Claude and a few commands.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">🤝</div>
+        <h3>Honest about what it can't do</h3>
+        <p>We document clearly what's automated, what requires human approval, and what the associate has to do themselves. No smoke and mirrors about "full automation."</p>
+      </div>
+    </div>
+
+    <h2>Why Phoenix?</h2>
+    <p>We started in the Phoenix metro because it's one of the most competitive car markets in the US — high inventory, high demand, and associates who are already hungry for an edge. Chandler, Gilbert, Mesa, Tempe, Scottsdale — we know the market, we know the dealerships, and we're on the ground when something needs to be fixed.</p>
+    <p>We're expanding nationally, but every new market gets the same level of hands-on install and walkthrough that our first clients in Phoenix got. We don't outsource installs or hand you a PDF and call it done.</p>
+
+    <h2>The GitHub</h2>
+    <p>The system prompt architecture and skill suite structure lives at <a href="https://github.com/nmdzaza/car-sales-suite" target="_blank" rel="noopener noreferrer">github.com/nmdzaza/car-sales-suite</a>. It's not open source — but the structure is visible, so technically inclined clients can see exactly what's running on their machine.</p>
+
+    <div class="cta-box">
+      <h2>Want to See It Live?</h2>
+      <p>We do free 30-minute demo calls where we walk through the system in real time. No pitch deck. Just Claude Desktop, live leads, and real outreach.</p>
+      <a href="index.html#contact" class="btn-primary">Book a Free Demo →</a>
+    </div>
+  </main>
+
+  <footer>
+    <a href="index.html">Home</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a href="blog.html">Resources</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="mailto:camjohn816@gmail.com">Contact</a>
+    <br><br>
+    &copy; 2026 NMD Solutions · Chandler, AZ
+  </footer>
+
+</body>
+</html>

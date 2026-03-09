@@ -9,6 +9,10 @@
   <meta name="author" content="NMD Solutions" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://nmdzaza.github.io/nmd-solutions/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#0a0a0a" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="NMD Solutions — AI Sales System for Car Dealerships" />
@@ -778,6 +782,300 @@
     .text-green { color: var(--green); }
     .divider { height: 1px; background: var(--border); margin: 2rem 0; }
 
+    /* ── SKIP LINK ── */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.6rem 1.2rem;
+      border-radius: 0 0 8px 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ── COOKIE BANNER ── */
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #1a1a1a;
+      border-top: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      z-index: 1000;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .cookie-banner.hidden { display: none; }
+    .cookie-banner p { flex: 1; min-width: 220px; }
+    .cookie-banner a { color: var(--accent); text-decoration: underline; }
+    .cookie-actions { display: flex; gap: 0.75rem; flex-shrink: 0; }
+    .cookie-accept {
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .cookie-decline {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* ── COMPARISON TABLE ── */
+    .compare-wrap { overflow-x: auto; margin-top: 3rem; border: 1px solid var(--border); border-radius: 14px; }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 580px; }
+    .compare-table th {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+    .compare-table th:first-child { border-radius: 14px 0 0 0; }
+    .compare-table th:last-child { border-radius: 0 14px 0 0; }
+    .compare-table th.nmd-col { color: var(--accent); background: rgba(230,51,41,0.06); }
+    .compare-table td {
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: middle;
+    }
+    .compare-table td.nmd-col { background: rgba(230,51,41,0.04); font-weight: 600; color: var(--white); }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table tr:last-child td:first-child { border-radius: 0 0 0 14px; }
+    .compare-table tr:last-child td:last-child { border-radius: 0 0 14px 0; }
+    .chk-yes { color: var(--green); font-weight: 700; }
+    .chk-no  { color: #555; }
+    .chk-partial { color: var(--gold); }
+
+    /* ── ONBOARDING TIMELINE ── */
+    .timeline { margin-top: 3.5rem; position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-item {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .timeline-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .timeline-dot.done { background: var(--green); }
+    .timeline-content { padding-top: 0.6rem; }
+    .timeline-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem; }
+    .timeline-content h3 { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem; }
+    .timeline-content p { font-size: 0.92rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── PAYMENT METHODS ── */
+    .payment-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+    .payment-badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .trust-row {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 1.25rem;
+    }
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .trust-badge span { font-size: 1rem; }
+
+    /* ── REFERRAL BANNER ── */
+    .referral-box {
+      background: linear-gradient(135deg, #0a1a0f 0%, #111111 100%);
+      border: 1px solid rgba(34,197,94,0.25);
+      border-radius: 14px;
+      padding: 1.75rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 4rem;
+    }
+    .referral-box p { color: var(--muted); font-size: 0.95rem; max-width: 520px; }
+    .referral-box strong { color: var(--white); }
+    .referral-box .btn-secondary { white-space: nowrap; }
+
+    /* ── STICKY CTA ── */
+    .sticky-cta {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 500;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+    }
+    .sticky-cta.visible { opacity: 1; transform: none; pointer-events: all; }
+    .sticky-cta a {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.75rem 1.4rem;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(230,51,41,0.35);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .sticky-cta a:hover { background: var(--accent-light); transform: translateY(-2px); }
+
+    /* ── BACK TO TOP ── */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      z-index: 500;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+    }
+    .back-to-top.visible { opacity: 1; transform: none; pointer-events: all; }
+    .back-to-top button {
+      width: 44px;
+      height: 44px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .back-to-top button:hover { border-color: var(--accent); color: var(--white); }
+
+    /* ── EXIT POPUP ── */
+    .exit-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .exit-overlay.open { opacity: 1; pointer-events: all; }
+    .exit-popup {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: clamp(2rem, 5vw, 3rem);
+      max-width: 480px;
+      width: 100%;
+      position: relative;
+      text-align: center;
+    }
+    .exit-popup-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.2rem;
+    }
+    .exit-popup-close:hover { color: var(--white); }
+    .exit-popup .hero-badge { margin-bottom: 1rem; }
+    .exit-popup h3 { font-size: 1.5rem; font-weight: 800; color: var(--white); margin-bottom: 0.75rem; letter-spacing: -0.5px; }
+    .exit-popup p { font-size: 0.95rem; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.7; }
+    .exit-form { display: flex; flex-direction: column; gap: 0.75rem; }
+    .exit-input {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      color: var(--text);
+      font-family: inherit;
+      outline: none;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+    .exit-input:focus { border-color: var(--accent); }
+    .exit-input::placeholder { color: var(--muted); }
+    .exit-dismiss { background: none; border: none; color: var(--muted); font-size: 0.82rem; cursor: pointer; margin-top: 0.5rem; font-family: inherit; }
+    .exit-dismiss:hover { color: var(--text); }
+
     /* ── SCARCITY BAR ── */
     .scarcity-bar {
       background: linear-gradient(90deg, #150404, #1a0606);
@@ -999,6 +1297,44 @@
 </head>
 <body>
 
+  <!-- Skip to content (accessibility) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ════════════════════════════════════ COOKIE BANNER ════════════════════════════════════ -->
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie consent" aria-live="polite">
+    <p>We use cookies for analytics (Google Analytics) to understand how visitors use our site. All lead and dealer data stays on your computer — we never collect it. <a href="privacy.html">Privacy Policy</a></p>
+    <div class="cookie-actions">
+      <button class="cookie-decline" id="cookie-decline">Decline</button>
+      <button class="cookie-accept" id="cookie-accept">Accept</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════ STICKY CTA ════════════════════════════════════ -->
+  <div class="sticky-cta" id="sticky-cta" aria-label="Book a demo call">
+    <a href="https://calendly.com/YOUR_CALENDLY_LINK" target="_blank" rel="noopener noreferrer" onclick="gtag('event','sticky_cta_click',{event_category:'CTA'})">📅 Book Free Demo</a>
+  </div>
+
+  <!-- ════════════════════════════════════ BACK TO TOP ════════════════════════════════════ -->
+  <div class="back-to-top" id="back-to-top">
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll back to top">↑</button>
+  </div>
+
+  <!-- ════════════════════════════════════ EXIT POPUP ════════════════════════════════════ -->
+  <div class="exit-overlay" id="exit-overlay" role="dialog" aria-modal="true" aria-label="Before you go">
+    <div class="exit-popup">
+      <button class="exit-popup-close" id="exit-close" aria-label="Close popup">×</button>
+      <div class="hero-badge">Free Resource</div>
+      <h3>Grab Our Outreach Script Pack Before You Go</h3>
+      <p>5 word-for-word iMessage and email scripts we use for buyer leads, conquest, and dead lead reactivation. Copy, paste, send.</p>
+      <form class="exit-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" aria-label="Download script pack">
+        <input class="exit-input" type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+        <input type="hidden" name="source" value="exit_popup" />
+        <button type="submit" class="btn-primary" onclick="gtag('event','exit_popup_submit',{event_category:'Lead'})">Send Me the Scripts →</button>
+      </form>
+      <button class="exit-dismiss" id="exit-dismiss">No thanks, I'll write my own</button>
+    </div>
+  </div>
+
   <!-- ════════════════════════════════════ SCARCITY BAR ════════════════════════════════════ -->
   <div class="scarcity-bar" role="alert" aria-live="polite">
     <strong>Phoenix Metro market still available.</strong> Once locked by a dealership, competitors in that area are blocked. <a href="#contact" style="color:var(--accent-light); text-decoration:underline;">Reserve your market →</a>
@@ -1020,8 +1356,9 @@
     </button>
   </nav>
 
+  <main id="main-content">
   <!-- ════════════════════════════════════ HERO ════════════════════════════════════ -->
-  <section class="hero" id="hero">
+  <section class="hero" id="hero" tabindex="-1">
     <div class="container">
       <div class="hero-badge">Built for Car Dealerships &amp; Sales Associates</div>
       <h1>Your Dealership's <span>AI Sales System</span> — No Extra App Required</h1>
@@ -1153,6 +1490,89 @@
     </div>
   </section>
 
+  <!-- ════════════════════════════════════ COMPARISON ════════════════════════════════════ -->
+  <section id="compare">
+    <div class="container">
+      <p class="section-label reveal">Why NMD Solutions</p>
+      <h2 class="reveal">How We Stack Up Against What You're Already Paying For</h2>
+      <p class="section-intro">Your floor is probably already spending money on CRM subscriptions, paid lead platforms, and manual outreach. Here's what you actually get — and what you don't — with each.</p>
+      <div class="compare-wrap reveal">
+        <table class="compare-table" aria-label="Comparison of NMD Solutions vs. traditional dealership tools">
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col" class="nmd-col">NMD Solutions</th>
+              <th scope="col">VinSolutions / DealerSocket</th>
+              <th scope="col">AutoTrader / Cars.com Leads</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Monthly platform fee</td>
+              <td class="nmd-col chk-yes">$0 (one-time setup)</td>
+              <td class="chk-no">$1,000–$3,000+/mo</td>
+              <td class="chk-no">$500–$2,000+/mo</td>
+            </tr>
+            <tr>
+              <td>Runs on associate's computer</td>
+              <td class="nmd-col chk-yes">✓ Fully local</td>
+              <td class="chk-no">✗ Cloud login required</td>
+              <td class="chk-no">✗ Web portal only</td>
+            </tr>
+            <tr>
+              <td>Lead data privacy</td>
+              <td class="nmd-col chk-yes">✓ Local files, never uploaded</td>
+              <td class="chk-partial">⚠ Cloud-stored</td>
+              <td class="chk-no">✗ Shared with platform</td>
+            </tr>
+            <tr>
+              <td>iMessage outreach automation</td>
+              <td class="nmd-col chk-yes">✓ Built-in</td>
+              <td class="chk-no">✗ Not available</td>
+              <td class="chk-no">✗ Not available</td>
+            </tr>
+            <tr>
+              <td>Live buyer lead sourcing (Reddit, Craigslist, X)</td>
+              <td class="nmd-col chk-yes">✓ All platforms</td>
+              <td class="chk-no">✗ Not available</td>
+              <td class="chk-no">✗ Not available</td>
+            </tr>
+            <tr>
+              <td>Conquest / private seller outreach</td>
+              <td class="nmd-col chk-yes">✓ Automated angle detection</td>
+              <td class="chk-no">✗ Manual only</td>
+              <td class="chk-no">✗ Not available</td>
+            </tr>
+            <tr>
+              <td>Exclusive leads (not sold to competitors)</td>
+              <td class="nmd-col chk-yes">✓ On all hot/exclusive tiers</td>
+              <td class="chk-no">✗ Not applicable</td>
+              <td class="chk-no">✗ Same lead to 3–5 dealers</td>
+            </tr>
+            <tr>
+              <td>Personalized outreach drafts per lead</td>
+              <td class="nmd-col chk-yes">✓ Every lead</td>
+              <td class="chk-partial">⚠ Template-only</td>
+              <td class="chk-no">✗ Contact info only</td>
+            </tr>
+            <tr>
+              <td>Built-in pipeline / CRM tracker</td>
+              <td class="nmd-col chk-yes">✓ Local CSV, no login</td>
+              <td class="chk-yes">✓ (paid)</td>
+              <td class="chk-no">✗ Not available</td>
+            </tr>
+            <tr>
+              <td>Setup time</td>
+              <td class="nmd-col chk-yes">Same day</td>
+              <td class="chk-no">Weeks of onboarding</td>
+              <td class="chk-partial">Instant (but leads are generic)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- ════════════════════════════════════ HOW IT WORKS ════════════════════════════════════ -->
   <section id="how-it-works">
     <div class="container">
@@ -1205,6 +1625,72 @@
             <p>Every outreach action — draft created, iMessage sent, follow-up scheduled — is written to leads.csv automatically. The associate can ask "show my pipeline" at any time to see the full list by status: NEW, CONTACTED, RESPONDED, APPOINTMENT, CLOSED, DEAD. No manual logging. No forgetting to update the CRM.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ ONBOARDING TIMELINE ════════════════════════════════════ -->
+  <section id="onboarding">
+    <div class="container">
+      <p class="section-label reveal">After You Pay</p>
+      <h2 class="reveal">Here's Exactly What Happens Next — Day by Day</h2>
+      <p class="section-intro">No mystery. No waiting weeks for setup. This is the exact sequence from the moment you confirm your tier to the moment your first lead goes out.</p>
+      <div class="timeline reveal">
+
+        <div class="timeline-item">
+          <div class="timeline-dot">1</div>
+          <div class="timeline-content">
+            <div class="timeline-label">Day 0 — Same Day You Pay</div>
+            <h3>Confirmation + Calendar Invite</h3>
+            <p>You receive a confirmation email within a few hours of payment. We send a calendar invite for your install session — typically within 1–2 business days. You choose the time slot that works for your associate's schedule.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">2</div>
+          <div class="timeline-content">
+            <div class="timeline-label">Install Day — 20 Minutes</div>
+            <h3>Live Screen-Share Install</h3>
+            <p>We join a screen-share session with the associate. We install Claude Desktop (if not already there), load the full skill suite, and verify everything is running correctly. The associate doesn't touch anything — we handle it.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">3</div>
+          <div class="timeline-content">
+            <div class="timeline-label">Install Day — Immediately After</div>
+            <h3>Dealer Profile Setup (8 Questions)</h3>
+            <p>We walk the associate through the one-time dealer profile: dealership name, their name, phone, email, inventory URL, financing partners, trade-in tool, and market city. Takes under 5 minutes. This never has to be done again.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">4</div>
+          <div class="timeline-content">
+            <div class="timeline-label">Install Day — 45-Minute Walkthrough</div>
+            <h3>Full System Walkthrough</h3>
+            <p>We run through every command live — buyer lead pull, conquest search, dead lead reactivation, iMessage send, Gmail draft, CRM logging. The associate runs a real lead during the session. Most are sending their first outreach before we hang up.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">5</div>
+          <div class="timeline-content">
+            <div class="timeline-label">Day 1 Onward</div>
+            <h3>Associate Runs It Solo</h3>
+            <p>The associate opens Claude Desktop each morning, runs their session, and works their leads. The PDF quick-reference guide covers every command. Email support is available for 30 days post-install for any questions.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot done">✓</div>
+          <div class="timeline-content">
+            <div class="timeline-label">Ongoing</div>
+            <h3>System Updates Included (Tier 2 &amp; 3)</h3>
+            <p>As we improve the skill suite — new lead sources, better outreach angles, new modules — Tier 2 and Tier 3 clients get updates automatically. No reinstall needed. We push the updated skill file and you're running the latest version.</p>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -1600,6 +2086,23 @@
         </div>
       </div>
 
+      <!-- Payment methods + trust -->
+      <div style="margin-top:2.5rem; padding-top:2rem; border-top:1px solid var(--border);">
+        <p style="font-size:0.82rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; font-weight:700; margin-bottom:1rem;">How Payment Works</p>
+        <div class="payment-row">
+          <div class="payment-badge">💳 Stripe</div>
+          <div class="payment-badge">🅿 PayPal</div>
+          <div class="payment-badge">🏦 Bank Transfer / Invoice</div>
+          <div class="payment-badge">Venmo / Zelle (on request)</div>
+        </div>
+        <div class="trust-row" style="margin-top:1rem;">
+          <div class="trust-badge"><span>🔒</span> Stripe-secured checkout</div>
+          <div class="trust-badge"><span>📄</span> Written agreement before install</div>
+          <div class="trust-badge"><span>↩️</span> No refunds after install is delivered</div>
+          <div class="trust-badge"><span>📅</span> Month-to-month on recurring tiers</div>
+        </div>
+      </div>
+
       <!-- Lead Packages -->
       <div style="margin-top:5rem;">
         <p class="section-label">Lead Products</p>
@@ -1968,12 +2471,29 @@
             📧 <a href="mailto:camjohn816@gmail.com">camjohn816@gmail.com</a>
           </div>
           <div class="contact-item">
+            <!-- Replace with your actual phone number -->
+            📱 <a href="tel:+14805550000">(480) 555-0000</a>
+          </div>
+          <div class="contact-item">
+            <!-- Replace YOUR_WHATSAPP_NUMBER with your number in international format e.g. 14805550000 -->
+            💬 <a href="https://wa.me/14805550000" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+          </div>
+          <div class="contact-item">
             📍 Phoenix Metro / Chandler, AZ
           </div>
           <div class="contact-item">
             🕐 Response within a few hours — usually faster
           </div>
         </div>
+      </div>
+
+      <!-- Referral program -->
+      <div class="referral-box reveal">
+        <div>
+          <p style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--green); margin-bottom:0.5rem;">Referral Program</p>
+          <p><strong>Know another associate or dealer who'd benefit from this?</strong> Refer them and we'll send you <strong style="color:var(--green);">$100 cash</strong> for every Tier 1 install, <strong style="color:var(--green);">$250</strong> for every Tier 2, and <strong style="color:var(--green);">$500</strong> for every White Label deal that closes. No limit on referrals.</p>
+        </div>
+        <a href="mailto:camjohn816@gmail.com?subject=Referral — NMD Solutions" class="btn-secondary" style="flex-shrink:0;">Refer Someone →</a>
       </div>
 
       <!-- Trust signals -->
@@ -2002,6 +2522,8 @@
     </div>
   </section>
 
+  </main><!-- /#main-content -->
+
   <!-- ════════════════════════════════════ FOOTER ════════════════════════════════════ -->
   <footer>
     <div>
@@ -2013,6 +2535,8 @@
       <a href="#what-we-do">What We Do</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Resources</a>
       <a href="#newsletter">Newsletter</a>
       <a href="mailto:camjohn816@gmail.com">Contact</a>
       <a href="https://github.com/nmdzaza/car-sales-suite" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -2181,6 +2705,85 @@
   </script>
 
   <script>
+    // ── COOKIE BANNER ──
+    const cookieBanner  = document.getElementById('cookie-banner');
+    const cookieAccept  = document.getElementById('cookie-accept');
+    const cookieDecline = document.getElementById('cookie-decline');
+
+    if (localStorage.getItem('cookie-choice')) {
+      cookieBanner?.classList.add('hidden');
+    }
+    cookieAccept?.addEventListener('click', () => {
+      localStorage.setItem('cookie-choice', 'accepted');
+      cookieBanner.classList.add('hidden');
+    });
+    cookieDecline?.addEventListener('click', () => {
+      localStorage.setItem('cookie-choice', 'declined');
+      cookieBanner.classList.add('hidden');
+      // Disable GA if declined
+      window['ga-disable-G-XXXXXXXXXX'] = true;
+    });
+
+    // ── STICKY CTA + BACK TO TOP ──
+    const stickyCta  = document.getElementById('sticky-cta');
+    const backToTop  = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY > 600;
+      stickyCta?.classList.toggle('visible', scrolled);
+      backToTop?.classList.toggle('visible', scrolled);
+    }, { passive: true });
+
+    // ── EXIT POPUP ──
+    const exitOverlay  = document.getElementById('exit-overlay');
+    const exitClose    = document.getElementById('exit-close');
+    const exitDismiss  = document.getElementById('exit-dismiss');
+    let exitShown      = false;
+
+    function showExitPopup() {
+      if (exitShown || sessionStorage.getItem('exit-shown')) return;
+      exitShown = true;
+      sessionStorage.setItem('exit-shown', '1');
+      exitOverlay?.classList.add('open');
+      gtag?.('event', 'exit_popup_shown', { event_category: 'Engagement' });
+    }
+
+    // Trigger on mouse leaving viewport top
+    document.addEventListener('mouseleave', (e) => {
+      if (e.clientY < 20) showExitPopup();
+    });
+
+    // Mobile: trigger after 45 seconds of inactivity
+    let mobileTimer = setTimeout(() => {
+      if (window.innerWidth < 768) showExitPopup();
+    }, 45000);
+
+    exitClose?.addEventListener('click', () => exitOverlay.classList.remove('open'));
+    exitDismiss?.addEventListener('click', () => exitOverlay.classList.remove('open'));
+    exitOverlay?.addEventListener('click', (e) => {
+      if (e.target === exitOverlay) exitOverlay.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') exitOverlay?.classList.remove('open');
+    });
+
+    // ── GA4 CONVERSION EVENTS ──
+    document.querySelectorAll('.btn-primary, .btn-secondary, .price-cta, .nav-cta').forEach(btn => {
+      btn.addEventListener('click', () => {
+        gtag?.('event', 'cta_click', {
+          event_category: 'CTA',
+          event_label: btn.textContent.trim().substring(0, 40)
+        });
+      });
+    });
+    document.querySelectorAll('form').forEach(form => {
+      form.addEventListener('submit', () => {
+        gtag?.('event', 'form_submit', {
+          event_category: 'Lead',
+          event_label: form.getAttribute('aria-label') || 'form'
+        });
+      });
+    });
+
     // ── HAMBURGER MENU ──
     const hamburger = document.getElementById('hamburger');
     const navLinks  = document.getElementById('nav-links');
